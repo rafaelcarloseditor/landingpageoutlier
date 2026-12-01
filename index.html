@@ -1226,7 +1226,9 @@ body::after{display:none!important}
 <script>
 /* =========== CONFIGURAÇÃO =========== */
 // Número do WhatsApp da Outlier: código do país + DDD + número, só dígitos. Ex.: 5562999999999
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "553432778542";
+// Mensagem que já vem escrita quando o botão não define outra.
+const WHATSAPP_MESSAGE = "Oi! Vim pelo Instagram da Outlier Capital e quero falar com um consultor sobre consórcio.";
 // Endereço (URL) do webhook que recebe os leads, ex.: Google Apps Script. Veja COMO-RECEBER-LEADS.md
 const LEAD_ENDPOINT = "";
 // ID do pixel do Meta (só números). Deixe vazio para não carregar o pixel.
@@ -1270,9 +1272,9 @@ function toast(t){
 
 /* =========== WhatsApp =========== */
 const waReady = () => /^\d{10,15}$/.test(WHATSAPP_NUMBER);
-const waLink = (msg) => waReady() ? "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg) : "#";
+const waLink = (msg = WHATSAPP_MESSAGE) => waReady() ? "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg) : "#";
 $$("[data-wa]").forEach(a=>{
-  if(a.dataset.msg){ a.href = waLink(a.dataset.msg); if(waReady()){ a.target="_blank"; a.rel="noopener"; } }
+  a.href = waLink(a.dataset.msg); if(waReady()){ a.target="_blank"; a.rel="noopener"; }
   a.addEventListener("click", e=>{
     track("Contact",{local:a.id||(a.closest("section")||{}).id||"barra"},true);
     if(!waReady()){ e.preventDefault(); toast("número do WhatsApp ainda não configurado (variável WHATSAPP_NUMBER no index.html)"); }
