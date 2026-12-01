@@ -1224,6 +1224,29 @@ body::after{display:none!important}
 <canvas id="sparks"></canvas>
 
 <script>
+/* telefone: Brasil (34) 99999-9999 | exterior: + código do país e até 15 dígitos */
+function telefoneFora(el){ var c=document.getElementById(el.id==="ffPhone"?"ffAbroad":"abroad"); return !!(c&&c.checked); }
+function telefoneMascara(v,fora){
+  var t=v.trim(), mais=t.charAt(0)==="+", d=t.replace(/\D/g,"");
+  if((mais && "55".indexOf(d.slice(0,2))!==0) || (!mais && fora)) return (mais?"+":"")+d.slice(0,15);
+  if(mais){ if(d.length<3) return "+"+d; d=d.slice(2); }
+  d=d.slice(0,11);
+  if(d.length<3) return d;
+  var n=d.slice(2), c=n.length>8?5:4;
+  return "("+d.slice(0,2)+") "+(n.length>c?n.slice(0,c)+"-"+n.slice(c):n);
+}
+function telefoneOk(el){
+  var v=el.value.trim(), d=v.replace(/\D/g,"").length;
+  if(v.charAt(0)==="+" || telefoneFora(el)) return d>=8 && d<=15;
+  return d===10 || d===11;
+}
+/* roda antes das validações do formulário (fase de captura) */
+document.addEventListener("input",function(e){
+  var el=e.target; if(el.id!=="leadPhone" && el.id!=="ffPhone") return;
+  var novo=telefoneMascara(el.value,telefoneFora(el)); if(novo!==el.value) el.value=novo;
+},true);
+</script>
+<script>
 /* =========== CONFIGURAÇÃO =========== */
 // Número do WhatsApp da Outlier: código do país + DDD + número, só dígitos. Ex.: 5562999999999
 const WHATSAPP_NUMBER = "553432778542";
@@ -1395,7 +1418,7 @@ const phoneDigits=()=>$("#leadPhone").value.replace(/\D/g,"");
 const otherTxt=()=>($("#otherText").value||"").trim();
 const goalVals=()=>$$("#q2 input:checked").map(i=> i.id==="goalOther" ? (otherTxt()?"outros: "+otherTxt():"outros objetivos") : i.value);
 const goalLabels=()=>$$("#q2 input:checked").map(i=> i.id==="goalOther" ? (otherTxt()?"outros: "+otherTxt():"outros") : i.closest(".opt").textContent.trim());
-const valid=n=> n===1 ? $$("#q2 input:checked").length>0 : n===2 ? !!$('input[name="q2c"]:checked') : n===3 ? !!$('input[name="q3"]:checked') : n===4 ? ($("#leadName").value.trim().length>=2 && phoneDigits().length>=8 && phoneDigits().length<=15) : true;
+const valid=n=> n===1 ? $$("#q2 input:checked").length>0 : n===2 ? !!$('input[name="q2c"]:checked') : n===3 ? !!$('input[name="q3"]:checked') : n===4 ? ($("#leadName").value.trim().length>=2 && telefoneOk($("#leadPhone"))) : true;
 function show(n){
   step=n;
   steps.forEach(s=>s.classList.toggle("show",+s.dataset.step===n));
@@ -1612,7 +1635,7 @@ show(1);
   var nm=document.getElementById("ffName"), ph=document.getElementById("ffPhone"), ab=document.getElementById("ffAbroad"),
       co=document.getElementById("ffCountry"), bt=document.getElementById("ffSubmit");
   function digits(){ return ph.value.replace(/\D/g,""); }
-  function ok(){ var d=digits().length; return nm.value.trim().length>=2 && d>=8 && d<=15; }
+  function ok(){ var d=digits().length; return nm.value.trim().length>=2 && telefoneOk(ph); }
   function upd(){ bt.disabled=!ok(); }
   [nm,ph].forEach(function(e){ e.addEventListener("input",upd); });
   ab.addEventListener("change",function(){ co.classList.toggle("show",ab.checked); });
