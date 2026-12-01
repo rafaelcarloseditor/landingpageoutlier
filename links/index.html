@@ -18,11 +18,11 @@
   --line:rgba(243,227,179,.18); --muted:rgba(244,243,239,.66);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--black);color:var(--ice);line-height:1.5;text-align:center;min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--black);color:var(--ice);line-height:1.5;text-align:center;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .blob{position:fixed;left:50%;width:130vw;max-width:900px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;pointer-events:none}
 .b1{top:max(-70vw,-480px);background:radial-gradient(circle closest-side,rgba(212,162,58,.34),rgba(212,162,58,.18) 30%,rgba(212,162,58,.05) 70%,transparent)}
 .b2{bottom:max(-80vw,-540px);background:radial-gradient(circle closest-side,rgba(154,106,36,.28),rgba(154,106,36,.12) 40%,transparent)}
-main{position:relative;max-width:440px;margin:0 auto;padding:44px 22px 32px}
+main{position:relative;width:100%;max-width:440px;margin:auto;padding:28px 22px}
 .perfis{display:flex;justify-content:center}
 .perfil{width:104px;height:104px;border-radius:50%;padding:3px;background:var(--grad);box-shadow:0 14px 34px -12px rgba(212,162,58,.55)}
 .perfil+.perfil{margin-left:-14px}
@@ -37,22 +37,29 @@ h1{font-weight:700;font-size:23px;letter-spacing:-.02em;line-height:1.25;margin-
 .btn:hover{background:rgba(244,243,239,.1);transform:translateY(-2px)}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
-.btn svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.btn div{flex:1}
-.btn strong em{font-style:normal;text-transform:none}
-.social{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 14px;font-size:13px;font-weight:300;color:var(--muted);text-decoration:none}
-.social:hover{color:var(--champ)}
-.social img{width:24px;height:24px}
-.btn img.wa{width:36px;height:36px;object-fit:contain;flex:none;margin:0 -6px}
-.btn strong{display:block;font-weight:600;font-size:15.5px;text-transform:lowercase}
-.btn span{display:block;font-weight:300;font-size:12px;color:var(--muted)}
 .btn i{font-style:normal;font-size:18px;opacity:.7}
 .btn.gold{background:var(--grad);border:0;color:#1a1205;box-shadow:0 12px 34px -10px rgba(212,162,58,.6),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn.gold span{color:#1a1205;font-weight:400;opacity:.8}
+.btn .ico{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none}
+.btn .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn .ico img{width:30px;height:30px;object-fit:contain}
+.btn div{flex:1;min-width:0}
+.btn strong{display:block;font-weight:600;font-size:15.5px;text-transform:lowercase}
+.btn strong em,.rotulo em{font-style:normal;text-transform:none}
+.btn div span{display:block;font-weight:300;font-size:12px;color:var(--muted)}
+.btn.gold div span{color:#1a1205;font-weight:400;opacity:.8}
+.rotulo{font-size:12px;font-weight:300;color:var(--muted);margin:22px 0 10px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .btn:nth-child(2){animation-delay:.08s}.btn:nth-child(3){animation-delay:.16s}.btn:nth-child(4){animation-delay:.24s}.btn:nth-child(5){animation-delay:.32s}.btn:nth-child(6){animation-delay:.4s}.btn:nth-child(7){animation-delay:.48s}
 footer{font-size:11.5px;font-weight:300;color:var(--muted);margin-top:14px}
 @media (prefers-reduced-motion:reduce){.btn{animation:none;opacity:1}}
+/* telas altas: elementos um pouco maiores para ocupar melhor o espaço */
+@media (min-height:880px){
+  .perfil{width:116px;height:116px}
+  h1{font-size:25px;margin-top:22px}
+  .bio{font-size:15.5px;margin-bottom:32px}
+  .btn{min-height:72px;margin-bottom:12px}
+  footer{margin-top:26px}
+}
 </style>
 </head>
 <body>
@@ -67,18 +74,27 @@ footer{font-size:11.5px;font-weight:300;color:var(--muted);margin-top:14px}
 
   <nav>
     <a class="btn gold" href="../#quiz">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
       <div><strong>monte sua estratégia</strong><span>3 perguntas, 1 minuto</span></div><i>→</i>
     </a>
+    <a class="btn" href="../">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1.500v14c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.5-6 0-8 1.500zM12 6v14"/></svg></span>
+      <div><strong>entenda o consórcio</strong><span>conheça como funciona</span></div><i>→</i>
+    </a>
     <a class="btn" href="https://wa.me/553432778542?text=Oi!%0AVim%20pelo%20Instagram%20da%20*Outlier%20Capital*.%0A%0AQuero%20falar%20com%20um%20consultor%20sobre%20cons%C3%B3rcio." target="_blank" rel="noopener">
-      <img class="wa" src="../img/whatsapp.png" alt="">
+      <span class="ico"><img src="../img/whatsapp.png" alt=""></span>
       <div><strong>falar no <em>WhatsApp</em></strong><span>tire suas dúvidas com um consultor</span></div><i>→</i>
     </a>
+    <p class="rotulo">siga no <em>Instagram</em></p>
+    <a class="btn" href="https://instagram.com/marcos.outlier" target="_blank" rel="noopener">
+      <span class="ico"><img src="../img/instagram.svg" alt=""></span>
+      <div><strong><em>Marcos Paulo</em></strong><span>@marcos.outlier</span></div><i>→</i>
+    </a>
+    <a class="btn" href="https://instagram.com/outlier.capital" target="_blank" rel="noopener">
+      <span class="ico"><img src="../img/instagram.svg" alt=""></span>
+      <div><strong><em>Outlier Capital</em></strong><span>@outlier.capital</span></div><i>→</i>
+    </a>
   </nav>
-
-  <a class="social" href="https://instagram.com/outlier.capital" target="_blank" rel="noopener">
-    <img src="../img/instagram.svg" alt="Instagram"> @outlier.capital
-  </a>
 
   <footer>Outlier Capital · consórcios e investimentos</footer>
 </main>
