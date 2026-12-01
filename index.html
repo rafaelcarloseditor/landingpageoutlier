@@ -1884,5 +1884,12 @@ show(1);
   addEventListener("scroll",chk,{passive:true}); addEventListener("touchend",function(){ setTimeout(chk,700); },{passive:true});
 })();
 </script>
+<script>
+/* abre direto na seção quando o endereço tem #nome (ex.: vindo da página de links) */
+addEventListener("load",function(){
+  var el=location.hash && document.getElementById(location.hash.slice(1)); if(!el) return;
+  setTimeout(function(){ var d=document.documentElement, o=d.style.scrollBehavior; d.style.scrollBehavior="auto"; el.scrollIntoView(); d.style.scrollBehavior=o; },300);
+});
+</script>
 </body>
 </html>

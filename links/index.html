@@ -39,6 +39,10 @@ h1{font-weight:700;font-size:23px;letter-spacing:-.02em;line-height:1.25;margin-
 .btn:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
 .btn svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .btn div{flex:1}
+.btn strong em{font-style:normal;text-transform:none}
+.social{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 14px;font-size:13px;font-weight:300;color:var(--muted);text-decoration:none}
+.social:hover{color:var(--champ)}
+.social img{width:24px;height:24px}
 .btn img.wa{width:36px;height:36px;object-fit:contain;flex:none;margin:0 -6px}
 .btn strong{display:block;font-weight:600;font-size:15.5px;text-transform:lowercase}
 .btn span{display:block;font-weight:300;font-size:12px;color:var(--muted)}
@@ -47,7 +51,7 @@ h1{font-weight:700;font-size:23px;letter-spacing:-.02em;line-height:1.25;margin-
 .btn.gold span{color:#1a1205;font-weight:400;opacity:.8}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .btn:nth-child(2){animation-delay:.08s}.btn:nth-child(3){animation-delay:.16s}.btn:nth-child(4){animation-delay:.24s}.btn:nth-child(5){animation-delay:.32s}.btn:nth-child(6){animation-delay:.4s}.btn:nth-child(7){animation-delay:.48s}
-footer{font-size:11.5px;font-weight:300;color:var(--muted);margin-top:22px}
+footer{font-size:11.5px;font-weight:300;color:var(--muted);margin-top:14px}
 @media (prefers-reduced-motion:reduce){.btn{animation:none;opacity:1}}
 </style>
 </head>
@@ -59,18 +63,22 @@ footer{font-size:11.5px;font-weight:300;color:var(--muted);margin-top:22px}
     <div class="perfil"><span><img src="../img/mark.png" alt="Logo da Outlier Capital"></span></div>
   </div>
   <h1>Outlier Capital</h1>
-  <p class="bio">Estratégia para conquistar <b>patrimônio</b> 🚀<br><b class="num">+5mil clientes</b> · <b class="num">+R$ 590 milhões vendidos</b><br>⬇️ Faça seu consórcio agora mesmo</p>
+  <p class="bio">Estratégia para conquistar <b>patrimônio</b> 🚀<br><b class="num">+5 mil clientes</b> · <b class="num">+R$ 590 milhões vendidos</b><br>⬇️ Faça seu consórcio agora mesmo</p>
 
   <nav>
-    <a class="btn gold" href="https://wa.me/553432778542?text=Oi!%0AVim%20pelo%20Instagram%20da%20*Outlier%20Capital*.%0A%0AQuero%20falar%20com%20um%20consultor%20sobre%20cons%C3%B3rcio." target="_blank" rel="noopener">
-      <img class="wa" src="../img/whatsapp.png" alt="">
-      <div><strong>falar no WhatsApp</strong><span>converse com um consultor</span></div><i>→</i>
+    <a class="btn gold" href="../#quiz">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <div><strong>monte sua estratégia</strong><span>3 perguntas, 1 minuto</span></div><i>→</i>
     </a>
-    <a class="btn" href="../">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.5M12 17h.01"/></svg>
-      <div><strong>entenda o consórcio</strong><span>e monte sua estratégia em 3 perguntas</span></div><i>→</i>
+    <a class="btn" href="https://wa.me/553432778542?text=Oi!%0AVim%20pelo%20Instagram%20da%20*Outlier%20Capital*.%0A%0AQuero%20falar%20com%20um%20consultor%20sobre%20cons%C3%B3rcio." target="_blank" rel="noopener">
+      <img class="wa" src="../img/whatsapp.png" alt="">
+      <div><strong>falar no <em>WhatsApp</em></strong><span>tire suas dúvidas com um consultor</span></div><i>→</i>
     </a>
   </nav>
+
+  <a class="social" href="https://instagram.com/outlier.capital" target="_blank" rel="noopener">
+    <img src="../img/instagram.svg" alt="Instagram"> @outlier.capital
+  </a>
 
   <footer>Outlier Capital · consórcios e investimentos</footer>
 </main>
