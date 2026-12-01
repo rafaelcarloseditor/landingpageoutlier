@@ -1218,7 +1218,7 @@ body::after{display:none!important}
     <button class="vz p" id="vprev" aria-label="vídeo anterior"></button>
     <button class="vz t" id="vtoggle" aria-label="pausar ou continuar"></button>
     <button class="vz n" id="vnext" aria-label="próximo vídeo"></button>
-    <div class="vcta"><a class="btn btn-gold" data-wa data-msg="Oi! Vi os depoimentos no site da Outlier Capital e quero falar com um consultor." href="#"><svg><use href="#wa"/></svg>falar no whatsapp</a></div>
+    <div class="vcta"><a class="btn btn-gold" data-wa data-msg="Oi!&#10;Vi os depoimentos no site da *Outlier Capital*.&#10;&#10;Quero falar com um consultor." href="#"><svg><use href="#wa"/></svg>falar no whatsapp</a></div>
   </div>
 </div>
 <canvas id="sparks"></canvas>
@@ -1228,7 +1228,7 @@ body::after{display:none!important}
 // Número do WhatsApp da Outlier: código do país + DDD + número, só dígitos. Ex.: 5562999999999
 const WHATSAPP_NUMBER = "553432778542";
 // Mensagem que já vem escrita quando o botão não define outra.
-const WHATSAPP_MESSAGE = "Oi! Vim pelo Instagram da Outlier Capital e quero falar com um consultor sobre consórcio.";
+const WHATSAPP_MESSAGE = "Oi!\nVim pelo Instagram da *Outlier Capital*.\n\nQuero falar com um consultor sobre consórcio.";
 // Endereço (URL) do webhook que recebe os leads, ex.: Google Apps Script. Veja COMO-RECEBER-LEADS.md
 const LEAD_ENDPOINT = "";
 // ID do pixel do Meta (só números). Deixe vazio para não carregar o pixel.
@@ -1450,8 +1450,19 @@ $("#restart").addEventListener("click",()=>{
 const listPt=a=> a.length<2 ? a.join("") : a.slice(0,-1).join(", ")+" e "+a[a.length-1];
 function buildResult(){
   const lead=collectLead(), goals=goalVals(), credit=$('input[name="q2c"]:checked').value, monthly=$('input[name="q3"]:checked').value;
-  const where = lead.mora==="fora do Brasil" ? "Moro fora do Brasil"+(lead.pais?" ("+lead.pais+")":"")+". " : "";
-  const msg = "Oi! Meu nome é "+lead.nome+". Vim pelo Instagram da Outlier Capital. "+where+"Quero "+listPt(goals)+". "+credit+". "+monthly+".";
+  const resp = n => { const t=$('input[name="'+n+'"]:checked').closest(".opt").textContent.trim(); return t.charAt(0).toUpperCase()+t.slice(1); };
+  const objetivo = listPt(goals);
+  const msg = [
+    "Oi! Meu nome é *"+lead.nome+"*.",
+    "Vim pelo Instagram da *Outlier Capital*.",
+    "",
+    "*Objetivo:* "+objetivo.charAt(0).toUpperCase()+objetivo.slice(1),
+    "*Crédito desejado:* "+resp("q2c"),
+    "*Investimento mensal:* "+resp("q3"),
+    ...(lead.mora==="fora do Brasil" ? ["*Moro fora do Brasil:* "+(lead.pais||"sim")] : []),
+    "",
+    "Quero falar com um consultor."
+  ].join("\n");
   $("#doneTitle").innerHTML = "obrigado, <span class=\"gold\"></span>.";
   $("#doneTitle .gold").textContent = lead.nome.split(" ")[0];
   const lbl=el=>el.closest(".opt").textContent.trim();
@@ -1612,7 +1623,7 @@ show(1);
     var lead=Object.assign({data:new Date().toISOString(),nome:nome,whatsapp:raw,mora:abroad?"fora do Brasil":"no Brasil",pais:co.value.trim(),
       objetivos:"(formulário final)",credito_desejado:"",valor_mensal:"",origem:"formulario_final",pagina:location.origin+location.pathname,referrer:document.referrer},UTM);
     sendLead(lead); track("Lead",{mora:lead.mora,origem:"formulario_final"},true);
-    var msg="Oi! Meu nome é "+nome+". Vim pelo Instagram da Outlier Capital"+(abroad?" e moro fora do Brasil":"")+". Quero falar com um consultor.";
+    var msg=["Oi! Meu nome é *"+nome+"*.","Vim pelo Instagram da *Outlier Capital*."].concat(abroad?["","*Moro fora do Brasil:* "+(co.value.trim()||"sim")]:[],["","Quero falar com um consultor."]).join("\n");
     var a=document.getElementById("ffWa"); a.href=waLink(msg); if(waReady()){ a.target="_blank"; a.rel="noopener"; }
     document.getElementById("ffTitle").textContent="obrigado, "+nome.split(" ")[0]+".";
     f.hidden=true; document.getElementById("ffDone").hidden=false;
