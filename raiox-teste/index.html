@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raio-X do seu perfil | Outlier Capital</title>
+<meta name="description" content="Descubra se você é Poupador, Comprador ou Investidor. Teste rápido e gratuito da Outlier Capital.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Raio-X do seu perfil | Outlier Capital">
+<meta property="og:description" content="Descubra se você é Poupador, Comprador ou Investidor. Teste rápido e gratuito.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0b; --ice:#f4f3ef; --champ:#f3e3b3; --gold:#d4a23a;
+  --grad:linear-gradient(135deg,#f3e3b3 0%,#d4a23a 52%,#9a6a24 100%);
+  --line:rgba(243,227,179,.18); --muted:rgba(244,243,239,.66);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--black);color:var(--ice);-webkit-font-smoothing:antialiased;display:flex;justify-content:center;overflow:hidden}
+.blob{position:fixed;left:50%;width:130vw;max-width:900px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;pointer-events:none;top:max(-70vw,-480px);background:radial-gradient(circle closest-side,rgba(212,162,58,.28),rgba(212,162,58,.12) 35%,transparent 72%)}
+.app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(10,10,11,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2}
+.av{width:44px;height:44px;border-radius:50%;padding:2px;background:var(--grad);flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--black);display:block}
+.som{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:17px;cursor:pointer}
+header b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+header span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:300;color:var(--muted)}
+header span::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.pg{height:3px;background:rgba(244,243,239,.08);z-index:2}
+.pg i{display:block;height:3px;width:0;background:var(--grad);transition:width .4s ease}
+#chat{flex:1;overflow-y:auto;padding:18px 16px 10px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth;overscroll-behavior:contain}
+.m{max-width:84%;padding:10px 15px;border-radius:20px;font-size:15px;line-height:1.5;font-weight:300;white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease both}
+.m b{font-weight:600;color:var(--champ)}
+.bot{align-self:flex-start;background:rgba(244,243,239,.08);border:1px solid var(--line);border-bottom-left-radius:6px}
+.me{align-self:flex-end;background:var(--grad);color:#1a1205;font-weight:500;border-bottom-right-radius:6px}
+.react{align-self:flex-start;font-size:13.5px;font-weight:300;color:var(--muted);padding:0 6px;animation:in .25s ease both}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:20px;border-bottom-left-radius:6px;background:rgba(244,243,239,.08);border:1px solid var(--line)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.result{align-self:stretch;max-width:100%;text-align:center;padding:20px 18px;border-radius:22px;background:rgba(212,162,58,.1);border:1px solid rgba(212,162,58,.4);animation:in .35s ease both}
+.result .tag{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:500;margin-bottom:6px}
+.result h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.result h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .em{font-size:38px;line-height:1;margin-bottom:8px;display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+#panel{padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(10,10,11,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-height:30px}
+#panel:empty{display:none}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt,.btn{font:inherit;cursor:pointer;width:100%;min-height:50px;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:400;text-align:left;color:var(--ice);background:rgba(244,243,239,.05);border:1px solid var(--line);transition:background .2s,transform .15s,border-color .2s;text-decoration:none;display:flex;align-items:center}
+.opt:hover,.btn:hover{background:rgba(244,243,239,.1);border-color:rgba(243,227,179,.5)}
+.opt:active,.btn:active{transform:scale(.98)}
+.btn{justify-content:center;text-align:center;font-weight:600;text-transform:lowercase}
+.btn.gold{background:var(--grad);color:#1a1205;border:0;box-shadow:0 10px 28px -10px rgba(212,162,58,.6)}
+.btn.ghost{background:transparent}
+.opt.gold{background:var(--grad);color:#1a1205;border:0;font-weight:600;justify-content:center;text-align:center;box-shadow:0 10px 28px -10px rgba(212,162,58,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.opt.gold:hover{background:var(--grad);filter:brightness(1.07)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:8px;align-items:center}
+.row input[type=text],.row input[type=tel]{flex:1;min-width:0;height:50px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(244,243,239,.06);color:var(--ice);font:inherit;font-size:16px;outline:0}
+.row input:focus{border-color:var(--gold)}
+.row input::placeholder{color:rgba(244,243,239,.4)}
+.send{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--grad);color:#1a1205;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.err{font-size:13px;color:#ff8a80;margin:0 6px 8px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:300;color:var(--muted);margin:2px 4px 10px;line-height:1.45;text-align:left}
+.consent input{margin-top:3px;accent-color:#d4a23a;width:17px;height:17px;flex:none}
+.skip{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin:10px auto 0;display:block}
+/* ---- slider e múltipla escolha ---- */
+.opt.qt{font-style:italic;font-weight:300}
+.opt.tg{min-height:46px;padding:9px 18px}
+.opt.tg i{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(244,243,239,.35);margin-right:12px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:#1a1205;transition:background .2s,border-color .2s}
+.opt.tg[aria-pressed=true]{background:rgba(212,162,58,.14);border-color:var(--gold)}
+.opt.tg[aria-pressed=true] i{background:var(--grad);border-color:transparent}
+.opt.tg[aria-pressed=true] i::after{content:"✓"}
+.opts+.btn,.slw+.btn{margin-top:10px}
+.dica{font-size:12.5px;font-weight:300;color:var(--muted);text-align:center;margin:0 0 8px}
+.slw{padding:0 4px}
+.slv{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.slv b{font-size:38px;font-weight:700;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:1ch;text-align:center}
+.slv span{font-size:13px;color:var(--muted);font-weight:300}
+.sld{text-align:center;font-size:13.5px;font-weight:300;color:var(--champ);min-height:20px;margin-bottom:2px}
+.slr{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;margin:14px 0;outline:0;cursor:pointer;background:linear-gradient(90deg,var(--gold) 0,var(--gold) var(--p,50%),rgba(244,243,239,.14) var(--p,50%),rgba(244,243,239,.14) 100%)}
+.slr::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:var(--grad);border:3px solid #0a0a0b;box-shadow:0 0 0 2px var(--gold),0 6px 14px rgba(0,0,0,.5)}
+.slr::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#d4a23a;border:3px solid #0a0a0b;box-shadow:0 0 0 2px var(--gold)}
+.slr::-moz-range-track{background:transparent}
+.sle{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:300;color:var(--muted);margin-bottom:12px}
+.sle span:last-child{text-align:right}
+/* ---- resultado: cartões, radar, barras ---- */
+.card{align-self:stretch;max-width:100%;padding:20px 16px 18px;border-radius:22px;background:rgba(244,243,239,.05);border:1px solid var(--line);animation:in .35s ease both}
+.card .tag{display:block;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.card .sub{display:block;text-align:center;font-size:13px;font-weight:300;color:var(--muted);line-height:1.45;margin:6px 6px 0}
+.card .sub b{font-weight:600;color:var(--champ)}
+.radar{width:100%;max-width:340px;height:auto;display:block;margin:10px auto 0;overflow:visible}
+.radar text{font-family:'Poppins',system-ui,sans-serif}
+.rpoly{transform-origin:150px 140px;animation:grow .9s cubic-bezier(.2,.8,.2,1) .2s both}
+.rglow{animation:glowop 3.2s ease-in-out 1.3s infinite}
+.rdot{animation:in .4s ease 1s both}
+.rping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out 1.4s infinite}
+.rlab{animation:in .5s ease .5s both}
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glowop{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@keyframes fill{from{width:0}}
+.bars{display:flex;flex-direction:column;gap:13px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.br .tp{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px}
+.br .tp b{font-weight:600}
+.br .tp b small{font-size:9.5px;letter-spacing:.14em;font-weight:600;color:#1a1205;background:var(--grad);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.br .tp em{font-style:normal;font-weight:700;color:var(--champ);font-size:15px}
+.br .tr{height:9px;border-radius:99px;background:rgba(244,243,239,.1);overflow:hidden;margin:7px 0 5px}
+.br .tr i{display:block;height:100%;border-radius:99px;background:rgba(243,227,179,.4);animation:fill 1s cubic-bezier(.2,.8,.2,1) both}
+.br.main .tr i{background:var(--grad);box-shadow:0 0 12px rgba(212,162,58,.6)}
+.br .qq{font-size:12.5px;font-weight:300;color:var(--muted)}
+.sum{font-size:14px;font-weight:300;line-height:1.55;text-align:center;margin:8px 4px 6px}
+.sum b{font-weight:600;color:var(--champ)}
+.wr{padding:2px 0 2px 12px;border-left:2px solid rgba(244,243,239,.16);margin-top:15px;animation:in .4s ease both}
+.wr.main{border-left-color:var(--gold)}
+.wr .dm{font-size:10.5px;letter-spacing:.16em;font-weight:500;color:var(--muted);text-transform:uppercase}
+.wr .an{font-size:14.5px;font-weight:400;margin:2px 0 4px;line-height:1.4}
+.wr .ps{font-size:12.5px;font-weight:300;line-height:1.5;color:var(--muted)}
+.wr .ps+.ps{margin-top:3px}
+.wr .ps b{font-weight:600;color:var(--champ)}
+.wr.main .ps b{color:var(--gold)}
+.pf{display:flex;gap:11px;margin-top:15px;align-items:flex-start;text-align:left}
+.pf i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--grad);color:#1a1205;font-style:normal;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pf b{display:block;font-size:14.5px;font-weight:600}
+.pf span{display:block;font-size:13px;font-weight:300;color:var(--muted);line-height:1.45}
+.alma{font-size:13px;font-weight:300;color:var(--muted);line-height:1.5;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.alma b{font-weight:600;color:var(--champ)}
+.result .dsc{font-size:13.5px;font-weight:300;color:var(--muted);margin-top:8px;line-height:1.4}
+.pf{margin-top:11px;align-items:center}
+.pf i{margin-top:0}
+.wr{margin-top:11px}
+details.wr{padding:0 0 0 12px}
+details.wr summary{list-style:none;cursor:pointer;display:block;outline-offset:3px}
+details.wr summary::-webkit-details-marker{display:none}
+.wr .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wr .ch{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.wr.main .ch{color:var(--gold);font-weight:600}
+.wr .ps{margin-top:6px;padding-bottom:2px}
+.card .sub+details.wr{margin-top:14px}
+.plano{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.plano .pf span{font-size:13.5px;color:var(--ice);font-weight:300}
+:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="blob"></div>
+<div class="app">
+  <header>
+    <div class="av"><img src="marcos.jpg" alt="Marcos Paulo"></div>
+    <div><b>Marcos Paulo · Outlier Capital</b><span>online agora</span></div>
+    <button type="button" id="som" class="som"></button>
+  </header>
+  <div class="pg"><i id="pg"></i></div>
+  <div id="chat" aria-live="polite"></div>
+  <div id="panel"></div>
+</div>
+<script>
+/* =========== CONFIGURAÇÃO =========== */
+const WHATSAPP_NUMBER="553432778542";
+const LEAD_ENDPOINT="https://script.google.com/macros/s/AKfycbxy3Wun6py39_s0R0MMBR5S2SYp3DA3yx1NgzoR62onC0r_9H3ck8pwQfNKSkxVLUbTSg/exec";
+
+/* =========== sons do chat (gerados no navegador, sem arquivos) =========== */
+const SOM=(()=>{
+  let ac=null,saida=null,mudo=false;
+  try{mudo=localStorage.getItem("raiox_mudo")==="1"}catch(e){}
+  function ligar(){
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    if(!ac){ac=new A();saida=ac.createGain();saida.gain.value=.5;saida.connect(ac.destination)}
+    if(ac.state==="suspended")ac.resume();
+  }
+  function nota(freq,ini,dur,vol,ate){
+    const t=ac.currentTime+ini,o=ac.createOscillator(),g=ac.createGain();
+    o.type="sine";o.frequency.setValueAtTime(freq,t);
+    if(ate)o.frequency.exponentialRampToValueAtTime(ate,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(saida);o.start(t);o.stop(t+dur+.02);
+  }
+  const sons={
+    recebida(){nota(587,0,.12,.22,880);nota(1175,.07,.16,.12)},
+    enviada(){nota(420,0,.11,.2,760)},
+    card(){nota(659,0,.3,.14);nota(988,.09,.4,.12)},
+    perfil(){[523,659,784,1047].forEach((f,i)=>nota(f,i*.11,.55,.18));nota(1568,.46,.8,.08)}
+  };
+  ["pointerdown","keydown"].forEach(e=>document.addEventListener(e,ligar,{capture:true,passive:true}));
+  return{
+    tocar(n){if(mudo||!ac||ac.state!=="running")return;try{sons[n]()}catch(e){}},
+    alternar(){mudo=!mudo;try{localStorage.setItem("raiox_mudo",mudo?"1":"0")}catch(e){}if(!mudo){ligar();setTimeout(()=>this.tocar("recebida"),60)}return mudo},
+    get mudo(){return mudo}
+  };
+})();
+(()=>{
+  const b=document.getElementById("som");
+  const pintar=()=>{const m=SOM.mudo;b.textContent=m?"🔇":"🔊";b.setAttribute("aria-label",m?"Ativar som":"Silenciar som");b.setAttribute("aria-pressed",String(m))};
+  b.onclick=()=>{SOM.alternar();pintar()};pintar();
+})();
+
+/* =========== quiz =========== */
+/* 7 perguntas, 7 formatos. P = Poupador, C = Comprador, I = Investidor.
+   Cada pergunta vale 1 ponto, repartido entre os perfis (a barra e a escolha de 2 dividem o ponto).
+   l = texto da opção · r = reação do Marcos · s = o que a resposta diz (1ª pessoa, vai no WhatsApp)
+   y = por que a resposta faz sentido (aparece no resultado) */
+const Q=[
+{dim:"Primeiro impulso",t:"{n}, imagina que caiu R$ 20 mil na sua conta hoje de manhã. 😮\nAntes de contar para qualquer pessoa, qual é o primeiro pensamento?",o:[
+  {l:"Guardar antes que suma",k:"P",r:"Esse cuidado vale ouro. 😄",s:"gosto de guardar antes de gastar",y:"Quem guarda primeiro costuma construir com constância."},
+  {l:"Dar entrada no que sempre quis",k:"C",r:"Esse sonho já tem endereço, hein?",s:"tenho um objetivo em mente",y:"Você já pensa em transformar dinheiro em conquista."},
+  {l:"Colocar para render",k:"I",r:"Cabeça de quem pensa à frente.",s:"quero que o meu dinheiro trabalhe por mim",y:"O seu primeiro reflexo é fazer o dinheiro trabalhar."}]},
+{dim:"Dinheiro parado",type:"slider",t:"{n}, me conta: o quanto dinheiro parado na conta te incomoda? 🤔",left:"Nada, me dá paz",right:"Muito, tem que trabalhar",bands:[
+  {max:3,live:"Dinheiro guardado me dá paz",r:"Tranquilidade também é uma escolha.",s:"o dinheiro guardado me dá tranquilidade",y:"Para você, dinheiro guardado é sinônimo de paz."},
+  {max:6,live:"Depende do objetivo",r:"Dinheiro em movimento, mas com propósito. Gostei.",s:"quero dinheiro em movimento com objetivo claro",y:"Você quer o dinheiro em movimento, desde que seja por um objetivo claro."},
+  {max:10,live:"Dinheiro parado me incomoda",r:"Gente inquieta faz as coisas acontecerem.",s:"não gosto de dinheiro parado",y:"Para você, dinheiro bom é dinheiro trabalhando."}]},
+{dim:"Certeza ou espera",t:"Agora um dilema, {n}. ⚖️\nVocê só pode escolher um destes:",o:[
+  {l:"R$ 100 mil hoje, em dinheiro",k:"P",r:"O certo na mão. Respeito.",s:"prefiro a segurança do dinheiro na mão",y:"Você valoriza a certeza do que já é seu."},
+  {l:"Um bem de R$ 100 mil hoje, para usar",k:"C",r:"Quem escolhe usar já sabe o que quer.",s:"prefiro conquistar o bem para usar já",y:"Você prefere ver o resultado virar algo concreto."},
+  {l:"R$ 150 mil daqui a 5 anos",k:"I",r:"Paciência com estratégia. Visão de longo prazo.",s:"aceito esperar para multiplicar",y:"Você aceita esperar quando existe um ganho maior lá na frente."}]},
+{dim:"Prioridades",type:"pick2",t:"Metade do caminho, {n}! Você está indo bem. 👏\nEscolha as 2 coisas que mais importam para você:",o:[
+  {l:"Dormir tranquilo",k:"P",s:"quero dormir tranquilo",y:"Para você, tranquilidade vem antes de tudo."},
+  {l:"Realizar o meu sonho",k:"C",s:"quero realizar o meu sonho",y:"Você tem um sonho que move as suas decisões."},
+  {l:"Ter dinheiro trabalhando por mim",k:"I",s:"quero ter dinheiro trabalhando por mim",y:"Você quer que o dinheiro faça parte do trabalho."},
+  {l:"Ter liberdade para escolher",w:{C:.5,I:.5},s:"quero liberdade para escolher",y:"Liberdade é o que une quem conquista e quem investe."}],
+  rx:{P:"Quem valoriza a paz costuma construir com calma.",C:"Sonho e ação: uma combinação poderosa.",I:"Quem quer o dinheiro trabalhando já pensa como investidor."},
+  rxMix:"Duas prioridades diferentes. Isso diz muito sobre você."},
+{dim:"Autoimagem",cls:"qt",t:"Qual destas frases é a sua cara?",o:[
+  {l:"“Prefiro ter menos, mas com certeza.”",k:"P",r:"Conhecer a si mesmo já é meio caminho.",s:"prefiro a certeza, mesmo ganhando menos",y:"Você escolhe a segurança em vez do risco."},
+  {l:"“Quando eu decido, vou até o fim.”",k:"C",r:"Isso é determinação. Gostei.",s:"quando decido vou até o fim",y:"Você é movido por decisão e execução."},
+  {l:"“Dinheiro tem que estar sempre trabalhando.”",k:"I",r:"Gente que pensa assim costuma ir longe.",s:"acho que o dinheiro tem que estar sempre trabalhando",y:"Você enxerga o dinheiro como ferramenta de crescimento."}]},
+{dim:"Jeito de decidir",t:"Faltam só 2. Já dá para ver quem você é.\nAntes de uma compra grande, você costuma:",o:[
+  {l:"Pesquisar, comparar e esperar",k:"P",r:"Quem pesquisa, erra menos.",s:"pesquiso bastante antes de decidir",y:"Você decide com calma e com dados."},
+  {l:"Decidir rápido quando vê a oportunidade certa",k:"C",r:"Instinto de quem sabe o que quer.",s:"decido rápido quando vejo a oportunidade certa",y:"Você age quando a oportunidade aparece."},
+  {l:"Calcular quanto aquilo pode render ou valorizar",k:"I",r:"Olhar de investidor já aparece.",s:"calculo quanto a compra pode render ou valorizar",y:"Você olha para o retorno antes de comprar."}]},
+{dim:"Visão de futuro",cls:"qt",t:"Última, {n}. Prepare-se para o resultado. 🎯\nDaqui a 10 anos, o que você quer poder dizer?",o:[
+  {l:"“Nunca passei aperto.”",k:"P",r:"Paz de espírito não tem preço.",s:"quero poder dizer que nunca passei aperto",y:"O seu futuro ideal é de estabilidade."},
+  {l:"“Conquistei a casa e o carro que sonhei.”",k:"C",r:"Imagina essa cena. Já dá para sentir.",s:"quero conquistar a casa e o carro que sonhei",y:"O seu futuro ideal é de conquistas visíveis."},
+  {l:"“Tenho renda sem depender só do meu trabalho.”",k:"I",r:"Esse é um sonho de quem pensa grande.",s:"quero ter renda sem depender só do meu trabalho",y:"O seu futuro ideal é de renda crescendo."}]}
+];
+const R={
+P:{n:"Poupador",e:"🌱",d:"Segurança e tranquilidade, passo a passo.",q:"Constrói com calma e segurança",s:"montar uma forma de guardar com disciplina, com parcela leve e constante.",b:"Montar o meu plano de guardar",
+  f:[["Disciplina e constância","Você cria o hábito e mantém, mês após mês."],["Tranquilidade nas finanças","Você decide sem pressão e dorme em paz."],["Baixo risco de se endividar","Você tende a assumir só o que cabe no bolso."]],
+  p:["Defina um valor fixo por mês, sem apertar.","Guarde-o à parte da conta do dia a dia.","Dê um nome ao objetivo e marque uma data para revisar."]},
+C:{n:"Comprador",e:"🏡",d:"Você sabe o que quer e quer ver isso acontecer.",q:"Foca em conquistar o seu bem",s:"ver as formas de conquistar o seu bem, com prazo e parcela que cabem.",b:"Simular a conquista do meu bem",
+  f:[["Objetivo claro","Você sabe o que quer conquistar."],["Parte para a ação","Quando enxerga o caminho, você avança."],["Motivação para realizar","Ver o sonho tomar forma é o que move você."]],
+  p:["Escreva o que quer conquistar e quanto custa.","Defina o prazo e a parcela que cabe no mês.","Compare financiar, juntar e consórcio pelo custo total."]},
+I:{n:"Investidor",e:"📈",d:"Você pensa em multiplicar, não só em guardar.",q:"Faz o dinheiro trabalhar e multiplicar",s:"ver como diversificar com estratégia, sem concentrar tudo num só lugar.",b:"Simular a minha estratégia",
+  f:[["Visão de longo prazo","Você planeja pensando em anos, não em meses."],["Faz o dinheiro trabalhar","Você enxerga o dinheiro como ferramenta."],["Pensa em diversificar","Você não coloca tudo na mesma cesta."]],
+  p:["Liste onde o seu dinheiro está hoje.","Defina quanto pode comprometer sem mexer na reserva.","Veja onde diversificar, conferindo prazo, taxas e liquidez."]}
+};
+const TOTAL=Q.length;
+
+/* =========== utilidades =========== */
+const $=s=>document.querySelector(s);
+const chat=$("#chat"), panel=$("#panel"), pg=$("#pg");
+const UTM=(()=>{const p=new URLSearchParams(location.search),o={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(k=>{if(p.get(k))o[k]=p.get(k)});return o})();
+/* Envio com fila: guarda o contato no aparelho e reenvia até a planilha confirmar.
+   Cada contato tem um id; o script ignora repetidos, então reenviar é seguro. */
+const FILA_KEY="raiox_fila_v1";
+let enviando=false,timerFila=null;
+function lerFila(){try{return JSON.parse(localStorage.getItem(FILA_KEY)||"[]")}catch(e){return[]}}
+function gravarFila(f){try{localStorage.setItem(FILA_KEY,JSON.stringify(f))}catch(e){}}
+function sendLead(payload){
+  if(!LEAD_ENDPOINT) return;
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  const f=lerFila();f.push({id:id,t:0,quando:Date.now(),payload:Object.assign({id:id},payload)});
+  gravarFila(f);processarFila();
+}
+async function processarFila(){
+  if(enviando) return;enviando=true;clearTimeout(timerFila);
+  let esperar=0;
+  try{
+    let f=lerFila();
+    for(const it of f.slice()){
+      if(Date.now()-it.quando>6*3600*1000){f=lerFila().filter(x=>x.id!==it.id);gravarFila(f);continue}
+      let r="";
+      try{
+        const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);
+        const resp=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(it.payload),signal:c.signal});
+        clearTimeout(to);r=(await resp.text()).trim();
+      }catch(e){r="erro"}
+      if(r==="ok"||r==="ignorado"||r==="invalido"){gravarFila(lerFila().filter(x=>x.id!==it.id));continue}
+      it.t++;
+      if(r==="erro"&&it.t===3){ /* navegador sem leitura da resposta: envia às cegas (o id evita duplicar) */
+        try{fetch(LEAD_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(it.payload),keepalive:true}).catch(()=>{})}catch(e){}
+      }
+      gravarFila(lerFila().map(x=>x.id===it.id?{...x,t:it.t}:x));
+      esperar=Math.max(esperar,Math.min(60000,2000*Math.pow(1.6,it.t))*(0.6+Math.random()*0.8));
+    }
+  }finally{enviando=false}
+  if(lerFila().length) timerFila=setTimeout(processarFila,esperar||3000);
+}
+window.addEventListener("online",processarFila);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&lerFila().length)processarFila()});
+setTimeout(processarFila,1500);
+function track(n,p){try{window.dataLayer=window.dataLayer||[];dataLayer.push(Object.assign({event:n},p||{}));if(window.fbq)fbq("trackCustom",n,p||{})}catch(e){}}
+function bottom(){if(travar)return;chat.scrollTo({top:chat.scrollHeight,behavior:"smooth"})}
+function bottomDepois(){requestAnimationFrame(()=>requestAnimationFrame(bottom))}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function add(cls,txt,html){const d=document.createElement("div");d.className=cls;if(html)d.innerHTML=txt;else d.textContent=txt;chat.appendChild(d);bottom();
+  if(/(^| )bot( |$)/.test(cls))SOM.tocar("recebida");else if(/(^| )me( |$)/.test(cls))SOM.tocar("enviada");
+  return d}
+function typing(){const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);bottom();return t}
+function say(txt,cb,cls,delay){const t=typing();setTimeout(()=>{t.remove();add(cls||"m bot",txt);if(cb)cb()},delay||(500+Math.min(txt.length*9,900)))}
+function clear(){panel.innerHTML=""}
+function prog(n){pg.style.width=Math.round(n/TOTAL*100)+"%"}
+function limparNome(v){return v.replace(/[^\p{L}\p{M}\s'’.-]/gu,"").replace(/\s+/g," ").trim().slice(0,80)}
+function primeiro(v){const p=v.trim().split(/\s+/).find(w=>w.replace(/[^\p{L}]/gu,"").length>=2)||v.trim().split(/\s+/)[0]||"";return p.charAt(0).toUpperCase()+p.slice(1).toLowerCase()}
+function minuscula(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function capitalizarNome(v){return v.toLowerCase().split(" ").map((w,i)=>(i>0&&/^(da|de|do|das|dos|e)$/.test(w))?w:w.replace(/(^|[-'’])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())).join(" ")}
+function maskTel(v){
+  if(v.trim().charAt(0)==="+") return v.replace(/[^\d+\s()-]/g,"");
+  let d=v.replace(/\D/g,"").slice(0,11);
+  if(d.length>10) return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length>6) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  if(d.length>2) return "("+d.slice(0,2)+") "+d.slice(2);
+  return d;
+}
+function telOk(v){
+  const t=v.trim(),s=t.replace(/\D/g,""),d=s.length;
+  if(t.charAt(0)==="+")return d>=8&&d<=15;
+  if(d!==10&&d!==11)return false;
+  if(+s.slice(0,2)<11)return false;
+  if(d===11&&s.charAt(2)!=="9")return false;
+  return !/^(\d)\1+$/.test(s);
+}
+function waLink(msg){return "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}
+const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* campo de texto no painel */
+function reaisNum(v){return parseInt(String(v).replace(/\D/g,"")||"0",10)}
+function maskReais(v){
+  const d=String(v).replace(/\D/g,"").replace(/^0+/,"").slice(0,12);
+  return d?"R$ "+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."):"";
+}
+function ask({ph,type,mask,valid,msg,consent,ac,im,onOk}){
+  clear();
+  let err=null;
+  const wrap=document.createElement("div");
+  if(consent){
+    const c=document.createElement("label");c.className="consent";
+    c.innerHTML='<input type="checkbox" id="cs"><span>Concordo em receber contato da Outlier Capital por WhatsApp.</span>';
+    wrap.appendChild(c);
+  }
+  const row=document.createElement("div");row.className="row";
+  const inp=document.createElement("input");inp.type=type||"text";inp.placeholder=ph;inp.autocomplete=type==="tel"?"tel":(ac||"off");
+  if(type==="tel")inp.inputMode="tel";else if(im)inp.inputMode=im;
+  const b=document.createElement("button");b.className="send";b.setAttribute("aria-label","Enviar");b.innerHTML=SEND;
+  row.appendChild(inp);row.appendChild(b);wrap.appendChild(row);panel.appendChild(wrap);bottomDepois();
+  function showErr(t){if(!err){err=document.createElement("p");err.className="err";wrap.insertBefore(err,row)}err.textContent=t}
+  function go(){
+    const v=inp.value;
+    if(!valid(v)){showErr(msg);return}
+    if(consent&&!wrap.querySelector("#cs").checked){showErr("Marque a caixa para continuar");return}
+    clear();onOk(v.trim());
+  }
+  b.onclick=go;
+  inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};
+  inp.oninput=()=>{if(mask)inp.value=mask(inp.value);if(err){err.remove();err=null}};
+  setTimeout(()=>inp.focus({preventScroll:true}),50);
+}
+/* botões de opção no painel */
+function choose(opts,onPick,extra){
+  clear();
+  const w=document.createElement("div");w.className="opts";
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="opt"+(o.gold?" gold":"")+(o.cls?" "+o.cls:"");b.textContent=o.label;
+    b.onclick=()=>{b.disabled=true;clear();onPick(o)};
+    w.appendChild(b);
+  });
+  panel.appendChild(w);bottomDepois();
+  if(extra){const s=document.createElement("button");s.className="skip";s.textContent=extra.label;s.onclick=()=>{clear();extra.fn()};panel.appendChild(s)}
+}
+
+/* =========== fluxo =========== */
+let nome="",nomeCompleto="",sc={P:0,C:0,I:0},pc={P:0,C:0,I:0},perfil="",sec="",misto=false,telefone="",ans=[],travar=false;
+const KS=["P","C","I"];
+const FOCO={P:"guardar com disciplina, com parcela leve e constante",C:"conquistar o meu bem, com prazo e parcela que cabem no meu bolso",I:"diversificar com estratégia, sem concentrar tudo num só lugar"};
+const REDUZ=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+Q.forEach(q=>(q.o||[]).forEach(o=>{if(!o.w){o.w={};o.w[o.k]=1}}));
+
+/* pesos: cada pergunta distribui 1 ponto entre os 3 perfis */
+function soma(w){let t=0;KS.forEach(k=>{t+=w[k]||0});return t}
+function norm(w){const t=soma(w)||1,o={};KS.forEach(k=>{o[k]=(w[k]||0)/t});return o}
+function dom(w){let m=0;KS.forEach(k=>{if((w[k]||0)>m)m=w[k]});return m>0?KS.filter(k=>(w[k]||0)>=m-1e-9):[]}
+function wSlider(v){
+  if(v<=2)return{P:1};
+  if(v<5){const t=(v-2)/3;return{P:1-t,C:t}}
+  if(v<8){const t=(v-5)/3;return{C:1-t,I:t}}
+  return{I:1};
+}
+
+function inicio(){
+  track("RaioX_Inicio");
+  say("Aqui é o Marcos Paulo, da Outlier Capital.\n\nEm 7 perguntas rápidas vou descobrir se você é poupador, comprador ou investidor. Não existe resposta certa.\n\nComo posso te chamar?",()=>{
+    ask({ph:"Seu primeiro nome",ac:"given-name",valid:v=>/\p{L}{2,}/u.test(v),msg:"Escreva seu nome para continuar",onOk:v=>{
+      nomeCompleto=capitalizarNome(limparNome(v));nome=primeiro(nomeCompleto);add("m me",nome);
+      say("Prazer, "+nome+"! Bora começar.",()=>pergunta(0));
+    }});
+  });
+}
+
+function pergunta(n){
+  prog(n);
+  const Z=Q[n];
+  say(Z.t.replace(/\{n\}/g,nome),()=>{
+    if(Z.type==="slider")deslizar(Z,n);
+    else if(Z.type==="pick2")duas(Z,n);
+    else escolha(Z,n);
+  });
+}
+function registrar(n,itens,qw,echo,rx){
+  ans[n]={dim:Q[n].dim,itens:itens,w:qw};
+  KS.forEach(k=>{sc[k]+=qw[k]||0});
+  add("m me",echo);prog(n+1);
+  say(rx,()=>{if(n<TOTAL-1)pergunta(n+1);else contato()},"react",650);
+}
+/* formato 1: escolha de uma opção */
+function escolha(Z,n){
+  choose(Z.o.map(o=>({label:o.l,o:o,cls:Z.cls})),x=>{
+    const o=x.o,w=norm(o.w);
+    registrar(n,[{txt:o.l,y:o.y,w:w,s:o.s}],w,o.l,o.r);
+  });
+}
+/* formato 2: barra de 0 a 10 */
+function deslizar(Z,n){
+  clear();
+  const box=document.createElement("div");box.className="slw";
+  box.innerHTML='<div class="slv"><b>–</b><span>de 10</span></div><div class="sld">Arraste para responder</div>'
+    +'<input class="slr" type="range" min="0" max="10" step="1" value="5" aria-label="De 0 a 10">'
+    +'<div class="sle"><span>0 · '+esc(Z.left)+'</span><span>10 · '+esc(Z.right)+'</span></div>';
+  const sr=box.querySelector(".slr"),sv=box.querySelector(".slv b"),sd=box.querySelector(".sld");
+  const go=document.createElement("button");go.className="btn gold";go.textContent="confirmar";go.disabled=true;
+  panel.appendChild(box);panel.appendChild(go);bottomDepois();
+  const band=v=>Z.bands.find(x=>v<=x.max);
+  sr.style.setProperty("--p","50%");
+  function mexeu(){go.disabled=false;const v=+sr.value;sr.style.setProperty("--p",(v*10)+"%");sv.textContent=v;sd.textContent=band(v).live}
+  sr.addEventListener("input",mexeu);sr.addEventListener("pointerup",mexeu);sr.addEventListener("keydown",mexeu);
+  go.onclick=()=>{
+    const v=+sr.value,bd=band(v),w=wSlider(v),txt="Nota "+v+" de 10";
+    clear();registrar(n,[{txt:txt,y:bd.y,w:w,s:bd.s}],w,txt,bd.r);
+  };
+}
+/* formato 3: escolha 2 de 4 */
+function duas(Z,n){
+  clear();
+  const sel=[];
+  const dica=document.createElement("p");dica.className="dica";
+  const box=document.createElement("div");box.className="opts";
+  const go=document.createElement("button");go.className="btn gold";go.textContent="continuar";go.disabled=true;
+  const bs=Z.o.map((o,i)=>{
+    const b=document.createElement("button");b.className="opt tg";b.setAttribute("aria-pressed","false");
+    b.appendChild(document.createElement("i"));b.appendChild(document.createTextNode(o.l));
+    b.onclick=()=>{const p=sel.indexOf(i);if(p>-1)sel.splice(p,1);else{sel.push(i);if(sel.length>2)sel.shift()}upd()};
+    box.appendChild(b);return b;
+  });
+  function upd(){
+    bs.forEach((b,i)=>b.setAttribute("aria-pressed",sel.indexOf(i)>-1?"true":"false"));
+    dica.textContent="Escolha 2 · "+sel.length+" de 2";go.disabled=sel.length!==2;
+  }
+  panel.appendChild(dica);panel.appendChild(box);panel.appendChild(go);bottomDepois();upd();
+  go.onclick=()=>{
+    const it=sel.map(i=>Z.o[i]);
+    const itens=it.map(o=>({txt:o.l,y:o.y,w:norm(o.w),s:o.s}));
+    const qw={P:0,C:0,I:0};
+    itens.forEach(x=>KS.forEach(k=>{qw[k]+=0.5*(x.w[k]||0)}));
+    const d=dom(qw);
+    clear();registrar(n,itens,qw,it.map(o=>o.l).join(" + "),d.length===1?Z.rx[d[0]]:Z.rxMix);
+  };
+}
+
+function contato(){
+  track("RaioX_Quiz_Completo");
+  say("🎉 "+nome+", seu resultado está pronto! Qual é o seu WhatsApp para eu te mostrar?",()=>{
+    ask({ph:"(34) 99999-9999",type:"tel",mask:maskTel,valid:telOk,msg:"Digite o WhatsApp com DDD",consent:true,onOk:v=>{
+      telefone=v;add("m me",v);calcular();enviar();resultado();
+    }});
+  });
+}
+
+function calcular(){
+  const a=KS.slice().sort((x,y)=>sc[y]-sc[x]);
+  perfil=a[0];sec=a[1];misto=sc[sec]>0.0001&&sc[sec]>=sc[perfil]-1;
+  /* percentuais inteiros que somam 100 */
+  const raw=KS.map(k=>({k:k,v:sc[k]/TOTAL*100}));
+  let tot=0;raw.forEach(x=>{x.f=Math.floor(x.v+1e-9);tot+=x.f});
+  raw.sort((x,y)=>(y.v-y.f)-(x.v-x.f));
+  for(let i=0;tot<100&&i<raw.length;i++,tot++)raw[i].f++;
+  raw.forEach(x=>{pc[x.k]=x.f});
+}
+function nomePerfil(){return R[perfil].n+(misto?" (com alma de "+R[sec].n+")":"")}
+function respTxt(i){return ans[i]?ans[i].itens.map(x=>x.txt).join(" + "):""}
+function objetivosTxt(){
+  const ord=KS.slice().sort((x,y)=>sc[y]-sc[x]).map(k=>R[k].n+" "+pc[k]+"%").join(" · ");
+  return ("Quiz Raio-X · aceitou contato por WhatsApp · "+ord+" · Prioridades: "+respTxt(3)+" · Futuro: "+respTxt(6)).slice(0,295);
+}
+function enviar(extra){
+  const abroad=telefone.trim().charAt(0)==="+"&&telefone.replace(/\D/g,"").indexOf("55")!==0;
+  const lead=Object.assign({
+    data:new Date().toISOString(),nome:nomeCompleto||nome,whatsapp:telefone,
+    mora:abroad?"fora do Brasil":"no Brasil",pais:"",
+    perfil:nomePerfil(),
+    objetivos:objetivosTxt(),
+    credito_desejado:"",valor_mensal:"",origem:"TESTE-raiox",
+    pagina:location.origin+location.pathname,referrer:document.referrer
+  },UTM,extra||{});
+  sendLead(lead);
+  track("Lead",{origem:"TESTE-raiox",perfil:perfil,misto:misto});
+}
+
+/* ---- resultado ---- */
+function mostrar(el){
+  SOM.tocar("card");
+  chat.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    chat.scrollTo({top:Math.max(0,el.getBoundingClientRect().top-chat.getBoundingClientRect().top+chat.scrollTop-10),behavior:"smooth"});
+  }));
+}
+function contar(el,alvo,ms,atraso){
+  if(REDUZ||!alvo){el.textContent=alvo+"%";return}
+  el.textContent="0%";
+  setTimeout(()=>{
+    const t0=performance.now();
+    (function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=Math.round(alvo*e)+"%";if(p<1)requestAnimationFrame(f)})(t0);
+  },atraso||0);
+}
+function resultado(){
+  const r=R[perfil];
+  say("Calculando o seu perfil…",()=>{
+    const card=document.createElement("div");card.className="result";
+    card.innerHTML='<span class="em">'+r.e+'</span><span class="tag">SEU PERFIL</span><h2>'+esc(nome)+', você é <span class="g">'+r.n+'</span>'+(misto?'<br><small style="font-size:15px;font-weight:300;color:var(--muted)">com alma de '+R[sec].n+'</small>':'')+'</h2><p class="dsc">'+r.d+'</p>';
+    chat.appendChild(card);bottom();SOM.tocar("perfil");
+    setTimeout(raioX,1400);
+  },"m bot",900);
+}
+
+/* 1) gráfico + comparação entre os 3 perfis */
+function raioX(){
+  track("RaioX_Resultado");
+  const CX=150,CY=140,RR=92,ANG={P:-90,C:30,I:150};
+  const pt=(k,f)=>{const a=ANG[k]*Math.PI/180;return[(CX+Math.cos(a)*RR*f).toFixed(1),(CY+Math.sin(a)*RR*f).toFixed(1)]};
+  const poli=f=>KS.map(k=>pt(k,typeof f==="function"?f(k):f).join(",")).join(" ");
+  const fU=k=>0.1+0.9*pc[k]/100;
+  let svg='<svg class="radar" viewBox="0 0 300 232" role="img" aria-label="Gráfico dos seus perfis: Poupador '+pc.P+'%, Comprador '+pc.C+'%, Investidor '+pc.I+'%">'
+    +'<defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e3b3" stop-opacity=".55"/><stop offset="1" stop-color="#d4a23a" stop-opacity=".28"/></linearGradient>'
+    +'<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
+  [.25,.5,.75,1].forEach(f=>{svg+='<polygon points="'+poli(f)+'" fill="none" stroke="rgba(244,243,239,'+(f===1?.28:.12)+')" stroke-width="1"/>'});
+  KS.forEach(k=>{const p=pt(k,1);svg+='<line x1="150" y1="140" x2="'+p[0]+'" y2="'+p[1]+'" stroke="rgba(244,243,239,.14)" stroke-width="1"/>'});
+  svg+='<g class="rpoly"><polygon class="rglow" points="'+poli(fU)+'" fill="none" stroke="#f3e3b3" stroke-width="5" filter="url(#gl)"/>'
+    +'<polygon points="'+poli(fU)+'" fill="url(#gf)" stroke="#f3e3b3" stroke-width="2" stroke-linejoin="round"/></g>';
+  KS.forEach(k=>{
+    const p=pt(k,fU(k)),main=k===perfil;
+    if(main)svg+='<circle class="rping" cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="none" stroke="#f3e3b3" stroke-width="1.5"/>';
+    svg+='<circle class="rdot" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(main?6.5:4.5)+'" fill="'+(main?'#f3e3b3':'#d4a23a')+'" stroke="#0a0a0b" stroke-width="2"/>';
+  });
+  const LP={P:{x:150,y:14,py:30},C:{x:229.7,y:208,py:225},I:{x:70.3,y:208,py:225}};
+  KS.forEach(k=>{
+    const l=LP[k],main=k===perfil;
+    svg+='<g class="rlab"><text x="'+l.x+'" y="'+l.y+'" text-anchor="middle" font-size="11.5" font-weight="'+(main?600:400)+'" fill="'+(main?'#f3e3b3':'rgba(244,243,239,.7)')+'">'+R[k].e+' '+R[k].n+'</text>'
+      +'<text class="pcv" data-k="'+k+'" x="'+l.x+'" y="'+l.py+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+(main?'#f3e3b3':'#d4a23a')+'">'+pc[k]+'%</text></g>';
+  });
+  svg+='</svg>';
+  const ord=KS.slice().sort((x,y)=>sc[y]-sc[x]);
+  let barras='<div class="bars">';
+  ord.forEach((k,i)=>{
+    barras+='<div class="br'+(k===perfil?' main':'')+'"><div class="tp"><b>'+R[k].e+' '+R[k].n+(k===perfil?'<small>SEU PERFIL</small>':'')+'</b><em class="pcv" data-k="'+k+'">'+pc[k]+'%</em></div>'
+      +'<div class="tr"><i style="width:'+Math.max(pc[k],2)+'%;animation-delay:'+(0.4+i*0.15)+'s"></i></div></div>';
+  });
+  barras+='</div>';
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML='<span class="tag">SEU RAIO-X</span><span class="sub">Tendência das suas 7 respostas, não uma nota.</span>'+svg+barras;
+  mostrar(card);
+  card.querySelectorAll(".pcv").forEach(el=>contar(el,pc[el.dataset.k],1100,500));
+  setTimeout(()=>{
+    travar=true;
+    say("Esse resultado não veio do acaso, "+nome+". Cada resposta deixou uma pista. Quer ver o que elas revelam?",()=>{
+      choose([{label:"Ver o que minhas respostas revelam",gold:true}],()=>{travar=false;add("m me","Ver o que minhas respostas revelam");porque()});
+    });
+  },2800);
+}
+
+/* 2) por que faz sentido: cada resposta ligada ao perfil */
+function porque(){
+  track("RaioX_Porque");
+  const r=R[perfil];
+  let n1=0;const outros={P:0,C:0,I:0};
+  ans.forEach(a=>{const d=dom(a.w);if(d.indexOf(perfil)>-1)n1++;else if(d.length)outros[d[0]]++});
+  let sum='<b>'+n1+'</b> das suas '+TOTAL+' respostas '+(n1===1?'apontou':'apontaram')+' para <b>'+r.n+'</b>.';
+  const lados=KS.filter(k=>k!==perfil&&outros[k]>0).sort((x,y)=>outros[y]-outros[x]).map(k=>(outros[k]===1?'uma mostra':outros[k]+' mostram')+' o seu lado <b>'+R[k].n+'</b>');
+  if(lados.length)sum+=' E '+lados.join(' e ')+'.';
+  let rows="";
+  ans.forEach((a,i)=>{
+    const main=dom(a.w).indexOf(perfil)>-1;
+    const chips=[];a.itens.forEach(x=>dom(x.w).forEach(k=>{if(chips.indexOf(k)<0)chips.push(k)}));
+    const ps=a.itens.map(x=>'<div class="ps">'+esc(x.y)+'</div>').join("");
+    rows+='<details class="wr'+(main?' main':'')+'" style="animation-delay:'+(0.15+i*0.1)+'s"><summary><div class="l1"><span class="dm">'+esc(a.dim)+'</span><span class="ch">'+chips.map(k=>R[k].e+' '+R[k].n).join(' · ')+'</span></div><div class="an">'+esc(a.itens.map(x=>x.txt).join(" + "))+'</div></summary>'+ps+'</details>';
+  });
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML='<span class="tag">POR QUE FAZ SENTIDO</span><p class="sum">'+sum+'</p><span class="sub">Toque em uma resposta para ver o porquê.</span>'+rows;
+  mostrar(card);
+  setTimeout(()=>{
+    travar=true;
+    say("Todo perfil tem forças, "+nome+". Quer descobrir as suas?",()=>{
+      choose([{label:"Descobrir meus pontos fortes",gold:true}],()=>{travar=false;add("m me","Descobrir meus pontos fortes");fortes()});
+    });
+  },2600);
+}
+
+/* 3) pontos fortes + próximo passo */
+function fortes(){
+  track("RaioX_Fortes");
+  const r=R[perfil];
+  let h='<span class="tag">SEUS PONTOS FORTES</span>';
+  r.f.forEach(f=>{h+='<div class="pf"><i>✓</i><div><b>'+f[0]+'</b></div></div>'});
+  if(misto){const s=R[sec];h+='<p class="alma">Do seu lado <b>'+s.n+'</b>: '+minuscula(s.f[0][0])+'.</p>'}
+  h+='<div class="plano"><span class="tag">PARA COMEÇAR ESTA SEMANA</span>';
+  r.p.forEach((t,i)=>{h+='<div class="pf"><i>'+(i+1)+'</i><div><span>'+t+'</span></div></div>'});
+  h+='</div>';
+  const card=document.createElement("div");card.className="card";card.innerHTML=h;
+  mostrar(card);
+  setTimeout(oferta,1800);
+}
+
+function oferta(){
+  say("Quer ver isso em números, "+nome+"? Responda 3 perguntas rápidas e um consultor monta a sua simulação.",()=>{
+    choose([{label:R[perfil].b,gold:true}],()=>{add("m me",R[perfil].b);simulacao(0)},{label:"Prefiro falar com um especialista",fn:()=>final(false)});
+  });
+}
+
+let sim={valor:"",prazo:"",parcela:""};
+function simulacao(i){
+  if(i===0){
+    say("Primeiro: quanto custa o seu objetivo, mais ou menos?",()=>{
+      ask({ph:"Ex.: R$ 300.000",im:"numeric",mask:maskReais,valid:v=>reaisNum(v)>=1000,msg:"Digite o valor aproximado, por exemplo R$ 300.000",onOk:v=>{sim.valor=v;add("m me",v);simulacao(1)}});
+    });
+  }else if(i===1){
+    say("Para quando você quer conquistar isso?",()=>{
+      choose(["Até 1 ano","De 1 a 3 anos","De 3 a 5 anos","Mais de 5 anos","Sem pressa"].map(l=>({label:l})),o=>{sim.prazo=o.label;add("m me",o.label);simulacao(2)});
+    });
+  }else{
+    say("E qual parcela caberia no seu bolso por mês?",()=>{
+      choose(["Até R$ 500","De R$ 500 a R$ 1.000","De R$ 1.000 a R$ 2.000","Acima de R$ 2.000"].map(l=>({label:l})),o=>{sim.parcela=o.label;add("m me",o.label);
+        enviar({origem:"TESTE-raiox-simulacao",objetivos:"Pediu simulação",credito_desejado:sim.valor,valor_mensal:sim.prazo+" · parcela "+sim.parcela});
+        final(true);
+      });
+    });
+  }
+}
+
+function sinaisDe(k){
+  const out=[];
+  ans.forEach(a=>a.itens.forEach(x=>{if(dom(x.w).indexOf(k)>-1&&out.indexOf(x.s)<0)out.push(x.s)}));
+  return out;
+}
+function final(comSim){
+  say(comSim?"Perfeito, "+nome+"! Já anotei tudo. Um consultor vai montar a sua simulação e te chamar no WhatsApp. 💛\n\nOu, se preferir, pode clicar no botão abaixo.":"Combinado, "+nome+"! Toque abaixo para falar com um consultor da Outlier. 💛",()=>{
+    const ord=KS.slice().sort((x,y)=>sc[y]-sc[x]);
+    let msg="Oi! Meu nome é *"+nome+"*.\nFiz o Raio-X da Outlier Capital e meu perfil é *"+nomePerfil()+"*.\n("+ord.map(k=>R[k].n+" "+pc[k]+"%").join(" · ")+")";
+    msg+="\n\nMeu foco é "+FOCO[perfil]+".";
+    const lista=a=>a.length>1?a.slice(0,-1).join(", ")+" e "+a[a.length-1]:a.join("");
+    const s1=sinaisDe(perfil).slice(0,3);
+    if(s1.length){
+      msg+=" Pelo que respondi, "+lista(s1)+".";
+      if(misto){const s2=sinaisDe(sec).filter(x=>s1.indexOf(x)<0).slice(0,2);if(s2.length)msg+=" E também "+lista(s2)+".";}
+    }
+    if(comSim) msg+="\n\nObjetivo: "+sim.valor+". Prazo: "+minuscula(sim.prazo)+". Parcela que cabe: "+minuscula(sim.parcela)+".";
+    msg+="\n\nQuero falar com um consultor para ver o melhor caminho para o meu perfil.";
+    clear();
+    const a=document.createElement("a");a.className="btn gold";a.href=waLink(msg);a.target="_blank";a.rel="noopener";a.textContent="falar com um consultor no WhatsApp";
+    a.onclick=()=>track("Contact",{origem:"TESTE-raiox"});
+    panel.appendChild(a);bottomDepois();
+  });
+}
+
+inicio();
+</script>
+</body>
+</html>
