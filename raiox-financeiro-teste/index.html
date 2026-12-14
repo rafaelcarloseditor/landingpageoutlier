@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raio-X Financeiro | Outlier Capital</title>
+<meta name="description" content="Descubra o seu score financeiro em 12 perguntas. Rápido e gratuito.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Raio-X Financeiro | Outlier Capital">
+<meta property="og:description" content="Descubra o seu score financeiro em 12 perguntas. Rápido e gratuito.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0b; --ice:#f4f3ef; --champ:#f3e3b3; --gold:#d4a23a;
+  --grad:linear-gradient(135deg,#f3e3b3 0%,#d4a23a 52%,#9a6a24 100%);
+  --line:rgba(243,227,179,.18); --muted:rgba(244,243,239,.66);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--black);color:var(--ice);-webkit-font-smoothing:antialiased;display:flex;justify-content:center;overflow:hidden}
+.blob{position:fixed;left:50%;width:130vw;max-width:900px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;pointer-events:none;top:max(-70vw,-480px);background:radial-gradient(circle closest-side,rgba(212,162,58,.28),rgba(212,162,58,.12) 35%,transparent 72%)}
+.app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(10,10,11,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2}
+.av{width:44px;height:44px;border-radius:50%;padding:2px;background:var(--grad);flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--black);display:block}
+.som{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:17px;cursor:pointer}
+header b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+header span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:300;color:var(--muted)}
+header span::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.pg{height:3px;background:rgba(244,243,239,.08);z-index:2}
+.pg i{display:block;height:3px;width:0;background:var(--grad);transition:width .4s ease}
+#chat{flex:1;overflow-y:auto;padding:18px 16px 10px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth;overscroll-behavior:contain}
+.m{max-width:84%;padding:10px 15px;border-radius:20px;font-size:15px;line-height:1.5;font-weight:300;white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease both}
+.m b{font-weight:600;color:var(--champ)}
+.bot{align-self:flex-start;background:rgba(244,243,239,.08);border:1px solid var(--line);border-bottom-left-radius:6px}
+.me{align-self:flex-end;background:var(--grad);color:#1a1205;font-weight:500;border-bottom-right-radius:6px}
+.react{align-self:flex-start;font-size:13.5px;font-weight:300;color:var(--muted);padding:0 6px;animation:in .25s ease both}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:20px;border-bottom-left-radius:6px;background:rgba(244,243,239,.08);border:1px solid var(--line)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.result{align-self:stretch;max-width:100%;text-align:center;padding:20px 18px;border-radius:22px;background:rgba(212,162,58,.1);border:1px solid rgba(212,162,58,.4);animation:in .35s ease both}
+.result .tag{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:500;margin-bottom:6px}
+.result h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.result h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .em{font-size:38px;line-height:1;margin-bottom:8px;display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+#panel{padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(10,10,11,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-height:30px}
+#panel:empty{display:none}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt,.btn{font:inherit;cursor:pointer;width:100%;min-height:50px;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:400;text-align:left;color:var(--ice);background:rgba(244,243,239,.05);border:1px solid var(--line);transition:background .2s,transform .15s,border-color .2s;text-decoration:none;display:flex;align-items:center}
+.opt:hover,.btn:hover{background:rgba(244,243,239,.1);border-color:rgba(243,227,179,.5)}
+.opt:active,.btn:active{transform:scale(.98)}
+.btn{justify-content:center;text-align:center;font-weight:600;text-transform:lowercase}
+.btn.gold{background:var(--grad);color:#1a1205;border:0;box-shadow:0 10px 28px -10px rgba(212,162,58,.6)}
+.btn.ghost{background:transparent}
+.opt.gold{background:var(--grad);color:#1a1205;border:0;font-weight:600;justify-content:center;text-align:center;box-shadow:0 10px 28px -10px rgba(212,162,58,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.opt.gold:hover{background:var(--grad);filter:brightness(1.07)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;gap:8px;align-items:center}
+.row input[type=text],.row input[type=tel]{flex:1;min-width:0;height:50px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(244,243,239,.06);color:var(--ice);font:inherit;font-size:16px;outline:0}
+.row input:focus{border-color:var(--gold)}
+.row input::placeholder{color:rgba(244,243,239,.4)}
+.send{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--grad);color:#1a1205;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.err{font-size:13px;color:#ff8a80;margin:0 6px 8px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:300;color:var(--muted);margin:2px 4px 10px;line-height:1.45;text-align:left}
+.consent input{margin-top:3px;accent-color:#d4a23a;width:17px;height:17px;flex:none}
+.skip{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin:10px auto 0;display:block}
+/* ---- slider e múltipla escolha ---- */
+.opt.qt{font-style:italic;font-weight:300}
+.opt.tg{min-height:46px;padding:9px 18px}
+.opt.tg i{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(244,243,239,.35);margin-right:12px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:#1a1205;transition:background .2s,border-color .2s}
+.opt.tg[aria-pressed=true]{background:rgba(212,162,58,.14);border-color:var(--gold)}
+.opt.tg[aria-pressed=true] i{background:var(--grad);border-color:transparent}
+.opt.tg[aria-pressed=true] i::after{content:"✓"}
+.opts+.btn,.slw+.btn{margin-top:10px}
+.dica{font-size:12.5px;font-weight:300;color:var(--muted);text-align:center;margin:0 0 8px}
+.slw{padding:0 4px}
+.slv{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.slv b{font-size:38px;font-weight:700;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:1ch;text-align:center}
+.slv span{font-size:13px;color:var(--muted);font-weight:300}
+.sld{text-align:center;font-size:13.5px;font-weight:300;color:var(--champ);min-height:20px;margin-bottom:2px}
+.slr{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;margin:14px 0;outline:0;cursor:pointer;background:linear-gradient(90deg,var(--gold) 0,var(--gold) var(--p,50%),rgba(244,243,239,.14) var(--p,50%),rgba(244,243,239,.14) 100%)}
+.slr::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:var(--grad);border:3px solid #0a0a0b;box-shadow:0 0 0 2px var(--gold),0 6px 14px rgba(0,0,0,.5)}
+.slr::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#d4a23a;border:3px solid #0a0a0b;box-shadow:0 0 0 2px var(--gold)}
+.slr::-moz-range-track{background:transparent}
+.sle{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:300;color:var(--muted);margin-bottom:12px}
+.sle span:last-child{text-align:right}
+/* ---- resultado: cartões, radar, barras ---- */
+.card{align-self:stretch;max-width:100%;padding:20px 16px 18px;border-radius:22px;background:rgba(244,243,239,.05);border:1px solid var(--line);animation:in .35s ease both}
+.card .tag{display:block;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.card .sub{display:block;text-align:center;font-size:13px;font-weight:300;color:var(--muted);line-height:1.45;margin:6px 6px 0}
+.card .sub b{font-weight:600;color:var(--champ)}
+.radar{width:100%;max-width:340px;height:auto;display:block;margin:10px auto 0;overflow:visible}
+.radar text{font-family:'Poppins',system-ui,sans-serif}
+.rpoly{transform-origin:150px 140px;animation:grow .9s cubic-bezier(.2,.8,.2,1) .2s both}
+.rglow{animation:glowop 3.2s ease-in-out 1.3s infinite}
+.rdot{animation:in .4s ease 1s both}
+.rping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out 1.4s infinite}
+.rlab{animation:in .5s ease .5s both}
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glowop{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@keyframes fill{from{width:0}}
+.bars{display:flex;flex-direction:column;gap:13px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.br .tp{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px}
+.br .tp b{font-weight:600}
+.br .tp b small{font-size:9.5px;letter-spacing:.14em;font-weight:600;color:#1a1205;background:var(--grad);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.br .tp em{font-style:normal;font-weight:700;color:var(--champ);font-size:15px}
+.br .tr{height:9px;border-radius:99px;background:rgba(244,243,239,.1);overflow:hidden;margin:7px 0 5px}
+.br .tr i{display:block;height:100%;border-radius:99px;background:rgba(243,227,179,.4);animation:fill 1s cubic-bezier(.2,.8,.2,1) both}
+.br.main .tr i{background:var(--grad);box-shadow:0 0 12px rgba(212,162,58,.6)}
+.br .qq{font-size:12.5px;font-weight:300;color:var(--muted)}
+.sum{font-size:14px;font-weight:300;line-height:1.55;text-align:center;margin:8px 4px 6px}
+.sum b{font-weight:600;color:var(--champ)}
+.wr{padding:2px 0 2px 12px;border-left:2px solid rgba(244,243,239,.16);margin-top:15px;animation:in .4s ease both}
+.wr.main{border-left-color:var(--gold)}
+.wr .dm{font-size:10.5px;letter-spacing:.16em;font-weight:500;color:var(--muted);text-transform:uppercase}
+.wr .an{font-size:14.5px;font-weight:400;margin:2px 0 4px;line-height:1.4}
+.wr .ps{font-size:12.5px;font-weight:300;line-height:1.5;color:var(--muted)}
+.wr .ps+.ps{margin-top:3px}
+.wr .ps b{font-weight:600;color:var(--champ)}
+.wr.main .ps b{color:var(--gold)}
+.pf{display:flex;gap:11px;margin-top:15px;align-items:flex-start;text-align:left}
+.pf i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--grad);color:#1a1205;font-style:normal;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pf b{display:block;font-size:14.5px;font-weight:600}
+.pf span{display:block;font-size:13px;font-weight:300;color:var(--muted);line-height:1.45}
+.alma{font-size:13px;font-weight:300;color:var(--muted);line-height:1.5;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.alma b{font-weight:600;color:var(--champ)}
+.result .dsc{font-size:13.5px;font-weight:300;color:var(--muted);margin-top:8px;line-height:1.4}
+.pf{margin-top:11px;align-items:center}
+.pf i{margin-top:0}
+.wr{margin-top:11px}
+details.wr{padding:0 0 0 12px}
+details.wr summary{list-style:none;cursor:pointer;display:block;outline-offset:3px}
+details.wr summary::-webkit-details-marker{display:none}
+.wr .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wr .ch{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.wr.main .ch{color:var(--gold);font-weight:600}
+.wr .ps{margin-top:6px;padding-bottom:2px}
+.card .sub+details.wr{margin-top:14px}
+.plano{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.plano .pf span{font-size:13.5px;color:var(--ice);font-weight:300}
+:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.gauge{position:relative;max-width:260px;margin:8px auto 4px}
+.gauge svg{display:block;width:100%;height:auto}
+.gauge .num{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:baseline;gap:3px}
+.gauge .num b{font-size:46px;font-weight:700;line-height:1}
+.gauge .num span{font-size:14px;color:var(--muted)}
+.result .nota{font-size:11px;color:var(--muted);margin-top:10px;font-weight:300}
+.br-dado{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(212,162,58,.1);font-size:13px;font-weight:300;line-height:1.5}
+.br-dado b{color:var(--champ);font-weight:600}
+.br-dado small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.plano.sem{border-top:0;margin-top:0;padding-top:4px}
+.plano.sem .pf{align-items:flex-start}
+.plano.sem .pf b{display:inline;font-size:inherit}
+.sum b.grande{font-size:30px}
+.nota2{font-size:11.5px;font-weight:300;color:var(--muted);text-align:center;margin-top:10px}
+.ar .tp{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ar .tp b{font-size:14.5px;font-weight:600}
+.ar .tp em{font-style:normal;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ar small{display:block;font-size:12px;font-weight:300;color:var(--muted)}
+.ar .lin{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ar .tr{flex:1;height:10px;border-radius:99px;background:rgba(244,243,239,.1);overflow:hidden}
+.ar .tr i{display:block;height:100%;border-radius:99px;animation:fill 1s cubic-bezier(.2,.8,.2,1) both}
+.ar .lin span{font-size:12px;color:var(--muted);min-width:62px;text-align:right}
+.ar .aqui{font-size:12.5px;font-weight:600;color:var(--champ);margin-top:4px}
+.conta{margin-top:12px}
+.conta .cta{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;font-weight:300}
+.conta .cta b{font-weight:600}
+.conta .ruim{color:#ff7a6b;font-weight:600}
+.conta .bom{color:#6fd69a;font-weight:600}
+.m .ex{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="blob"></div>
+<div class="app">
+  <header>
+    <div class="av"><img src="marcos.jpg" alt="Marcos Paulo"></div>
+    <div><b>Marcos Paulo · Outlier Capital</b><span>online agora</span></div>
+    <button type="button" id="som" class="som"></button>
+  </header>
+  <div class="pg"><i id="pg"></i></div>
+  <div id="chat" aria-live="polite"></div>
+  <div id="panel"></div>
+</div>
+<script>
+/* =========== CONFIGURAÇÃO =========== */
+const WHATSAPP_NUMBER="553432778542";
+const LEAD_ENDPOINT="https://script.google.com/macros/s/AKfycbxy3Wun6py39_s0R0MMBR5S2SYp3DA3yx1NgzoR62onC0r_9H3ck8pwQfNKSkxVLUbTSg/exec";
+
+/* =========== sons do chat (gerados no navegador, sem arquivos) =========== */
+const SOM=(()=>{
+  let ac=null,saida=null,mudo=false;
+  try{mudo=localStorage.getItem("raiox_mudo")==="1"}catch(e){}
+  function ligar(){
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    if(!ac){ac=new A();saida=ac.createGain();saida.gain.value=.5;saida.connect(ac.destination)}
+    if(ac.state==="suspended")ac.resume();
+  }
+  function nota(freq,ini,dur,vol,ate){
+    const t=ac.currentTime+ini,o=ac.createOscillator(),g=ac.createGain();
+    o.type="sine";o.frequency.setValueAtTime(freq,t);
+    if(ate)o.frequency.exponentialRampToValueAtTime(ate,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(saida);o.start(t);o.stop(t+dur+.02);
+  }
+  const sons={
+    recebida(){nota(587,0,.12,.22,880);nota(1175,.07,.16,.12)},
+    enviada(){nota(420,0,.11,.2,760)},
+    card(){nota(659,0,.3,.14);nota(988,.09,.4,.12)},
+    perfil(){[523,659,784,1047].forEach((f,i)=>nota(f,i*.11,.55,.18));nota(1568,.46,.8,.08)}
+  };
+  ["pointerdown","keydown"].forEach(e=>document.addEventListener(e,ligar,{capture:true,passive:true}));
+  return{
+    tocar(n){if(mudo||!ac||ac.state!=="running")return;try{sons[n]()}catch(e){}},
+    alternar(){mudo=!mudo;try{localStorage.setItem("raiox_mudo",mudo?"1":"0")}catch(e){}if(!mudo){ligar();setTimeout(()=>this.tocar("recebida"),60)}return mudo},
+    get mudo(){return mudo}
+  };
+})();
+(()=>{
+  const b=document.getElementById("som");
+  const pintar=()=>{const m=SOM.mudo;b.textContent=m?"🔇":"🔊";b.setAttribute("aria-label",m?"Ativar som":"Silenciar som");b.setAttribute("aria-pressed",String(m))};
+  b.onclick=()=>{SOM.alternar();pintar()};pintar();
+})();
+
+/* =========== quiz financeiro =========== */
+/* 12 perguntas, 3 respostas valendo 1, 2 e 3 pontos. Score = (soma - 12) / 24 x 100 */
+const AREAS=[
+ {n:"Controle do mês",q:[0,1,2],p:"Anote todos os gastos por 7 dias."},
+ {n:"Hábitos",q:[3,4,8],p:"Espere 24 horas antes de qualquer compra por impulso."},
+ {n:"Segurança",q:[6,7,10],p:"Defina um valor fixo para a reserva, mesmo que pequeno."},
+ {n:"Futuro e liberdade",q:[5,9,11],p:"Escolha uma meta, com valor e data."}
+];
+/* dados públicos, sempre com a fonte na tela */
+const BR={
+ "Controle do mês":["81,8% das famílias brasileiras tinham dívidas em novembro de 2026.","CNC, pesquisa Peic"],
+ "Hábitos":["O cartão de crédito aparece em 85,7% das famílias endividadas.","CNC, Peic, novembro de 2026"],
+ "Segurança":["31% dos brasileiros não têm dinheiro guardado para imprevistos.","Anbima, Raio X do Investidor, dados de 2025"],
+ "Futuro e liberdade":["O letramento financeiro médio no Brasil é de 59,6 em 100.","Banco Central, pesquisa de 2023"]
+};
+const TESTE=[
+ {t:"R$ 100 rendendo 2% ao ano viram quanto depois de 1 ano?\n\n💡 2% é o mesmo que 2 reais a cada 100.",o:["R$ 100,20","R$ 102","R$ 120"],c:1,e:"2% de R$ 100 são R$ 2."},
+ {t:"A inflação está em 5% ao ano. Com R$ 1.000 parados, daqui a 1 ano você compra:\n\n💡 Inflação é o aumento dos preços: o que hoje custa R$ 100 passa a custar R$ 105.",o:["Mais do que hoje","O mesmo que hoje","Menos do que hoje"],c:2,e:"Os preços sobem e o dinheiro parado não."},
+ {t:"R$ 100 a 2% ao ano, sem mexer por 5 anos. Quanto haverá?\n\n💡 No segundo ano, o rendimento é calculado sobre o que você já tem, e não só sobre os R$ 100.",o:["Menos de R$ 110","Exatamente R$ 110","Mais de R$ 110"],c:2,e:"Os juros também rendem juros."}
+];
+const Q=[
+["No fim do mês, o que costuma acontecer?","Falta dinheiro, ou completo no cartão","Fecha no zero a zero","Sobra, e já sei para onde vai"],
+["Se eu perguntar quanto você gastou no mês passado:","Não faço ideia","Sei mais ou menos","Sei, porque anoto ou acompanho"],
+["Quando o salário ou a renda cai:","Vou pagando o que aparece","Pago as contas e uso o resto","Separo por destino antes de gastar"],
+["Viu algo que quer muito, em promoção. E aí?","Levo na hora, depois vejo","Penso um pouco, mas quase sempre levo","Espero e confiro se cabe no planejado"],
+["A fatura do cartão chega:","Às vezes me assusta, pago o mínimo ou parcelo","Pago inteira, mas vem maior que o esperado","Pago inteira e já sei o valor antes"],
+["O jeito que você cuida do dinheiro deixa você aproveitar a vida?","Quase nunca, vivo no aperto","Às vezes, mas com culpa ou preocupação","Sim, porque o lazer já está previsto"],
+["Se a sua renda parasse hoje, por quanto tempo você se manteria?","Menos de 1 mês","De 1 a 5 meses","6 meses ou mais"],
+["Sobre dívidas:","Tenho conta atrasada ou dívida que me aperta","Tenho parcelas, mas em dia","Não tenho, ou só o que cabe com folga"],
+["Guardar dinheiro, para você, é:","Algo que quase não consigo","O que faço quando sobra","Um valor fixo, todo mês"],
+["Daqui a 5 anos:","Ainda não parei para pensar","Tenho sonhos, mas sem plano","Tenho meta, prazo e valor"],
+["Quando o assunto é dinheiro, você sente:","Ansiedade, prefiro nem olhar","Preocupação de vez em quando","Tranquilidade, porque sei o que acontece"],
+["O dinheiro que você já guardou:","Não tenho dinheiro guardado","Está parado, sem objetivo","Está dividido por objetivo, e acompanho"]
+];
+/* aviso curto na troca de assunto */
+/* exemplo mostrado junto de cada pergunta */
+const EX=[
+ "Zero a zero é quando o dinheiro acaba junto com o mês, sem faltar nem sobrar.",
+ "Mercado, aluguel, delivery, transporte: você sabe o total?",
+ "Separar por destino: uma parte para contas, outra para guardar, outra para lazer.",
+ "Um celular, um tênis ou uma TV com desconto que acaba hoje.",
+ "Pagar o mínimo é pagar só uma parte e deixar o resto para o mês seguinte, com juros.",
+ "Um cinema, um jantar ou uma viagem no fim de semana.",
+ "Se o salário não caísse mais, por quantos meses daria para pagar as contas?",
+ "Conta atrasada: luz, cartão ou empréstimo vencido. Parcela em dia: o carro pago no prazo.",
+ "Valor fixo: R$ 100 separados todo mês, assim que o dinheiro cai.",
+ "Meta com prazo e valor: juntar R$ 30 mil em 3 anos para dar entrada em um carro.",
+ "Pense no que você sente ao abrir o app do banco.",
+ "Por objetivo: uma parte para emergência, outra para viagem, outra para o futuro."
+];
+const PAUSAS={3:"Boa. Agora, seus hábitos.",6:"Metade já foi. Vamos falar de segurança e futuro.",10:"Quase lá. Só mais duas."};
+const NIVEIS=[
+ {n:"Iniciante",e:"🔴",cor:"#ff7a6b",fr:"Seu dinheiro está decidindo por você.",pc:"O problema nem sempre é ganhar pouco. É não enxergar o caminho do dinheiro, e o que não se vê não se corrige.",al:"Sem mudar isso, um imprevisto pode virar dívida, e a dívida consome a renda dos próximos meses.",b:"Quero organizar meu dinheiro"},
+ {n:"Amador",e:"🟡",cor:"#f3c96b",fr:"Você paga as contas, mas ainda não constrói.",pc:"Contas em dia dão sensação de controle. Só que guardar quando sobra deixa o seu futuro depender da sorte do mês.",al:"Os anos passam, a renda até sobe, e o patrimônio continua no mesmo lugar.",b:"Quero montar meu método"},
+ {n:"Profissional",e:"🟢",cor:"#6fd69a",fr:"Você tem controle. Falta ver se tem estratégia.",pc:"Quem se organiza bem costuma parar de questionar. Dinheiro sem função clara, ou num só lugar, pode render menos ou ficar mais exposto.",al:"O custo não aparece na fatura. Aparece na meta que demora mais para chegar.",b:"Agendar uma sessão estratégica"}
+];
+const TOTAL=Q.length;
+
+/* =========== utilidades =========== */
+const $=s=>document.querySelector(s);
+const chat=$("#chat"), panel=$("#panel"), pg=$("#pg");
+const UTM=(()=>{const p=new URLSearchParams(location.search),o={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(k=>{if(p.get(k))o[k]=p.get(k)});return o})();
+/* Envio com fila: guarda o contato no aparelho e reenvia até a planilha confirmar.
+   Cada contato tem um id; o script ignora repetidos, então reenviar é seguro. */
+const FILA_KEY="raiox_fila_v1";
+let enviando=false,timerFila=null;
+function lerFila(){try{return JSON.parse(localStorage.getItem(FILA_KEY)||"[]")}catch(e){return[]}}
+function gravarFila(f){try{localStorage.setItem(FILA_KEY,JSON.stringify(f))}catch(e){}}
+function sendLead(payload){
+  if(!LEAD_ENDPOINT) return;
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  const f=lerFila();f.push({id:id,t:0,quando:Date.now(),payload:Object.assign({id:id},payload)});
+  gravarFila(f);processarFila();
+}
+async function processarFila(){
+  if(enviando) return;enviando=true;clearTimeout(timerFila);
+  let esperar=0;
+  try{
+    let f=lerFila();
+    for(const it of f.slice()){
+      if(Date.now()-it.quando>6*3600*1000){f=lerFila().filter(x=>x.id!==it.id);gravarFila(f);continue}
+      let r="";
+      try{
+        const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);
+        const resp=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(it.payload),signal:c.signal});
+        clearTimeout(to);r=(await resp.text()).trim();
+      }catch(e){r="erro"}
+      if(r==="ok"||r==="ignorado"||r==="invalido"){gravarFila(lerFila().filter(x=>x.id!==it.id));continue}
+      it.t++;
+      if(r==="erro"&&it.t===3){ /* navegador sem leitura da resposta: envia às cegas (o id evita duplicar) */
+        try{fetch(LEAD_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(it.payload),keepalive:true}).catch(()=>{})}catch(e){}
+      }
+      gravarFila(lerFila().map(x=>x.id===it.id?{...x,t:it.t}:x));
+      esperar=Math.max(esperar,Math.min(60000,2000*Math.pow(1.6,it.t))*(0.6+Math.random()*0.8));
+    }
+  }finally{enviando=false}
+  if(lerFila().length) timerFila=setTimeout(processarFila,esperar||3000);
+}
+window.addEventListener("online",processarFila);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&lerFila().length)processarFila()});
+setTimeout(processarFila,1500);
+function track(n,p){try{window.dataLayer=window.dataLayer||[];dataLayer.push(Object.assign({event:n},p||{}));if(window.fbq)fbq("trackCustom",n,p||{})}catch(e){}}
+function bottom(){if(travar)return;chat.scrollTo({top:chat.scrollHeight,behavior:"smooth"})}
+function bottomDepois(){requestAnimationFrame(()=>requestAnimationFrame(bottom))}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function add(cls,txt,html){const d=document.createElement("div");d.className=cls;const p=html?null:String(txt).split("\n\n💡 ");
+  if(html)d.innerHTML=txt;else d.textContent=p[0];
+  if(p&&p[1]){const s=document.createElement("span");s.className="ex";s.textContent=p[1];d.appendChild(s)}chat.appendChild(d);bottom();
+  if(/(^| )bot( |$)/.test(cls))SOM.tocar("recebida");else if(/(^| )me( |$)/.test(cls))SOM.tocar("enviada");
+  return d}
+function typing(){const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);bottom();return t}
+function say(txt,cb,cls,delay){const t=typing();setTimeout(()=>{t.remove();add(cls||"m bot",txt);if(cb)cb()},delay||(500+Math.min(txt.length*9,900)))}
+function clear(){panel.innerHTML=""}
+function prog(n){pg.style.width=Math.round(n/TOTAL*100)+"%"}
+function limparNome(v){return v.replace(/[^\p{L}\p{M}\s'’.-]/gu,"").replace(/\s+/g," ").trim().slice(0,80)}
+function primeiro(v){const p=v.trim().split(/\s+/).find(w=>w.replace(/[^\p{L}]/gu,"").length>=2)||v.trim().split(/\s+/)[0]||"";return p.charAt(0).toUpperCase()+p.slice(1).toLowerCase()}
+function minuscula(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function capitalizarNome(v){return v.toLowerCase().split(" ").map((w,i)=>(i>0&&/^(da|de|do|das|dos|e)$/.test(w))?w:w.replace(/(^|[-'’])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())).join(" ")}
+function maskTel(v){
+  if(v.trim().charAt(0)==="+") return v.replace(/[^\d+\s()-]/g,"");
+  let d=v.replace(/\D/g,"").slice(0,11);
+  if(d.length>10) return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length>6) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  if(d.length>2) return "("+d.slice(0,2)+") "+d.slice(2);
+  return d;
+}
+function telOk(v){
+  const t=v.trim(),s=t.replace(/\D/g,""),d=s.length;
+  if(t.charAt(0)==="+")return d>=8&&d<=15;
+  if(d!==10&&d!==11)return false;
+  if(+s.slice(0,2)<11)return false;
+  if(d===11&&s.charAt(2)!=="9")return false;
+  return !/^(\d)\1+$/.test(s);
+}
+function waLink(msg){return "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}
+const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* campo de texto no painel */
+function reaisNum(v){return parseInt(String(v).replace(/\D/g,"")||"0",10)}
+function maskReais(v){
+  const d=String(v).replace(/\D/g,"").replace(/^0+/,"").slice(0,12);
+  return d?"R$ "+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."):"";
+}
+function ask({ph,type,mask,valid,msg,consent,ac,im,onOk}){
+  clear();
+  let err=null;
+  const wrap=document.createElement("div");
+  if(consent){
+    const c=document.createElement("label");c.className="consent";
+    c.innerHTML='<input type="checkbox" id="cs"><span>Concordo em receber contato da Outlier Capital por WhatsApp.</span>';
+    wrap.appendChild(c);
+  }
+  const row=document.createElement("div");row.className="row";
+  const inp=document.createElement("input");inp.type=type||"text";inp.placeholder=ph;inp.autocomplete=type==="tel"?"tel":(ac||"off");
+  if(type==="tel")inp.inputMode="tel";else if(im)inp.inputMode=im;
+  const b=document.createElement("button");b.className="send";b.setAttribute("aria-label","Enviar");b.innerHTML=SEND;
+  row.appendChild(inp);row.appendChild(b);wrap.appendChild(row);panel.appendChild(wrap);bottomDepois();
+  function showErr(t){if(!err){err=document.createElement("p");err.className="err";wrap.insertBefore(err,row)}err.textContent=t}
+  function go(){
+    const v=inp.value;
+    if(!valid(v)){showErr(msg);return}
+    if(consent&&!wrap.querySelector("#cs").checked){showErr("Marque a caixa para continuar");return}
+    clear();onOk(v.trim());
+  }
+  b.onclick=go;
+  inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};
+  inp.oninput=()=>{if(mask)inp.value=mask(inp.value);if(err){err.remove();err=null}};
+  setTimeout(()=>inp.focus({preventScroll:true}),50);
+}
+/* botões de opção no painel */
+function choose(opts,onPick,extra){
+  clear();
+  const w=document.createElement("div");w.className="opts";
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="opt"+(o.gold?" gold":"")+(o.cls?" "+o.cls:"");b.textContent=o.label;
+    b.onclick=()=>{b.disabled=true;clear();onPick(o)};
+    w.appendChild(b);
+  });
+  panel.appendChild(w);bottomDepois();
+  if(extra){const s=document.createElement("button");s.className="skip";s.textContent=extra.label;s.onclick=()=>{clear();extra.fn()};panel.appendChild(s)}
+}
+
+/* =========== fluxo =========== */
+let nome="",nomeCompleto="",telefone="",pts=[],travar=false,R={};
+const REDUZ=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+function inicio(){
+  track("RaioXFin_Inicio");
+  say("Aqui é o Marcos Paulo, da Outlier Capital.\n\nVocê sabe para onde vai o seu dinheiro? Em 12 perguntas rápidas eu calculo o seu score financeiro. Sem julgamento.\n\nComo posso te chamar?",()=>{
+    ask({ph:"Seu primeiro nome",ac:"given-name",valid:v=>/\p{L}{2,}/u.test(v),msg:"Escreva seu nome para continuar",onOk:v=>{
+      nomeCompleto=capitalizarNome(limparNome(v));nome=primeiro(nomeCompleto);add("m me",nome);
+      say("Prazer, "+nome+"! Bora começar.",()=>pergunta(0));
+    }});
+  });
+}
+function pergunta(n){
+  prog(n);
+  const fazer=()=>say((n+1)+"/"+TOTAL+" · "+Q[n][0]+"\n\n💡 "+EX[n],()=>{
+    choose([1,2,3].map(p=>({label:Q[n][p],p:p})),o=>{
+      pts[n]=o.p;add("m me",o.label);prog(n+1);
+      if(n<TOTAL-1)pergunta(n+1);else contato();
+    });
+  },"m bot",450);
+  if(PAUSAS[n])say(PAUSAS[n],fazer,"react",600);else fazer();
+}
+function contato(){
+  track("RaioXFin_Quiz_Completo");
+  say("🎉 "+nome+", seu score está pronto! Qual é o seu WhatsApp para eu te mostrar?",()=>{
+    ask({ph:"(34) 99999-9999",type:"tel",mask:maskTel,valid:telOk,msg:"Digite o WhatsApp com DDD",consent:true,onOk:v=>{
+      telefone=v;add("m me",v);calcular();enviar();resultado();
+    }});
+  });
+}
+function calcular(){
+  const soma=pts.reduce((a,b)=>a+b,0);
+  let score=Math.round((soma-TOTAL)/(TOTAL*2)*100),trava="";
+  /* travas: o resultado não pode contradizer a realidade */
+  if(pts[7]===1){if(score>32)score=32;trava="divida"}
+  else if(pts[6]<3&&score>74){score=74;trava="reserva"}
+  const nivel=score>=75?2:score>=33?1:0;
+  const areas=AREAS.map(a=>({n:a.n,p:a.p,v:Math.round((a.q.reduce((s,i)=>s+pts[i],0)-a.q.length)/(a.q.length*2)*100)}));
+  const fraca=Object.assign({},areas.reduce((m,a)=>a.v<m.v?a:m,areas[0]));
+  if(fraca.v===100)fraca.p="Dê um objetivo e um prazo a cada parte do que você guarda.";
+  R={score:score,nivel:nivel,areas:areas,fraca:fraca,trava:trava};
+}
+function enviar(){
+  const abroad=telefone.trim().charAt(0)==="+"&&telefone.replace(/\D/g,"").indexOf("55")!==0;
+  const lead=Object.assign({
+    data:new Date().toISOString(),nome:nomeCompleto||nome,whatsapp:telefone,
+    mora:abroad?"fora do Brasil":"no Brasil",pais:"",
+    perfil:NIVEIS[R.nivel].n+" · "+R.score+"/100",
+    objetivos:("Raio-X Financeiro · aceitou contato por WhatsApp · "+R.areas.map(a=>a.n+" "+a.v).join(" · ")+" · Atenção: "+R.fraca.n+(pts[7]===1?" · tem dívida em atraso":"")).slice(0,295),
+    credito_desejado:"",valor_mensal:"",origem:"TESTE-raiox-financeiro",
+    pagina:location.origin+location.pathname,referrer:document.referrer
+  },UTM);
+  sendLead(lead);
+  track("Lead",{origem:"TESTE-raiox-financeiro",nivel:NIVEIS[R.nivel].n,score:R.score});
+}
+function mostrar(el){
+  chat.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    chat.scrollTo({top:Math.max(0,el.getBoundingClientRect().top-chat.getBoundingClientRect().top+chat.scrollTop-10),behavior:"smooth"});
+  }));
+}
+function proximo(){
+  if(R.trava==="divida")return "Você tem dívida atrasada. Resolver isso vem primeiro.";
+  if(R.trava==="reserva")return "Para ser Profissional: monte uma reserva de 6 meses.";
+  if(R.nivel===2)return "Agora o desafio é manter e ter estratégia.";
+  const f=(R.nivel===0?33:75)-R.score;
+  return (f===1?"Falta 1 ponto":"Faltam "+f+" pontos")+" para o nível "+NIVEIS[R.nivel+1].n+".";
+}
+function resultado(){
+  const N=NIVEIS[R.nivel];
+  say("Calculando o seu score…",()=>{
+    const card=document.createElement("div");card.className="result";
+    card.innerHTML='<span class="tag">SEU SCORE FINANCEIRO</span>'
+      +'<div class="gauge"><svg viewBox="0 0 200 112" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset=".5" stop-color="#f3c96b"/><stop offset="1" stop-color="#6fd69a"/></linearGradient></defs>'
+      +'<path d="M16 100A84 84 0 0 1 184 100" fill="none" stroke="rgba(244,243,239,.12)" stroke-width="14" stroke-linecap="round"/>'
+      +'<path id="arco" d="M16 100A84 84 0 0 1 184 100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/></svg>'
+      +'<div class="num"><b id="num">0</b><span>/100</span></div></div>'
+      +'<h2>'+esc(nome)+', nível <span style="color:'+N.cor+'">'+N.n+'</span></h2><p class="dsc">'+N.fr+'</p><p class="nota">Retrato das suas respostas. Não é score de crédito.</p>';
+    mostrar(card);SOM.tocar("perfil");
+    const arco=card.querySelector("#arco"),num=card.querySelector("#num");
+    const pintar=v=>{num.textContent=Math.round(v);arco.setAttribute("stroke-dasharray",v+" 200");arco.style.opacity=v<1?0:1};
+    pintar(0);
+    if(REDUZ)pintar(R.score);
+    else setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1500);pintar(R.score*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)},350);
+    setTimeout(areas,2800);
+  },"m bot",900);
+}
+function areas(){
+  const card=document.createElement("div");card.className="card";
+  const O_QUE={"Controle do mês":"Saber o que entra e o que sai","Hábitos":"Como você compra e guarda","Segurança":"Reserva, dívidas e tranquilidade","Futuro e liberdade":"Planos e aproveitar a vida"};
+  const sit=v=>v>=75?["Vai bem","#6fd69a"]:v>=33?["Pode melhorar","#f3c96b"]:["Precisa de atenção","#ff7a6b"];
+  let h='<span class="tag">COMO VOCÊ ESTÁ EM CADA ÁREA</span><span class="sub">Quanto mais cheia a barra, melhor.</span><div class="bars">';
+  R.areas.forEach((a,i)=>{
+    const st=sit(a.v),f=a.n===R.fraca.n&&a.v<100;
+    h+='<div class="ar"><div class="tp"><b>'+a.n+'</b><em style="color:'+st[1]+'">'+st[0]+'</em></div><small>'+O_QUE[a.n]+'</small>'
+      +'<div class="lin"><div class="tr"><i style="width:'+Math.max(a.v,4)+'%;background:'+st[1]+';animation-delay:'+(0.2+i*0.15)+'s"></i></div><span>'+a.v+' de 100</span></div>'
+      +(f?'<div class="aqui">👉 Comece por aqui</div>':'')+'</div>';
+  });
+  h+='</div><p class="alma"><b>'+proximo()+'</b></p>';
+  card.innerHTML=h;SOM.tocar("card");mostrar(card);
+  setTimeout(()=>{
+    travar=true;
+    say(nome+", existe um ponto que quase ninguém percebe sozinho. Quer ver o seu?",()=>{
+      choose([{label:"Ver meu ponto cego",gold:true}],()=>{travar=false;add("m me","Ver meu ponto cego");pontoCego()});
+    });
+  },2200);
+}
+function cartao(html){const c=document.createElement("div");c.className="card";c.innerHTML=html;SOM.tocar("card");mostrar(c);return c}
+function passos(l){return l.map((t,i)=>'<div class="pf"><i>'+(i+1)+'</i><div><span>'+t+'</span></div></div>').join("")}
+function pontoCego(){
+  const N=NIVEIS[R.nivel],d=BR[R.fraca.n];
+  cartao('<span class="tag">SEU PONTO CEGO</span><p class="sum">'+N.pc+'</p>'
+    +'<details class="wr"><summary><div class="an">O que acontece se nada mudar?</div></summary><div class="ps">'+N.al+'</div></details>'
+    +'<div class="br-dado"><b>No Brasil:</b> '+d[0]+'<small>Fonte: '+d[1]+'</small></div>'
+    +'<div class="plano"><span class="tag">SEU PRIMEIRO PASSO</span><p class="sum">'+R.fraca.p+'</p></div>');
+  if(pts[7]===1)setTimeout(planoDivida,2000);
+  setTimeout(menu,pts[7]===1?3800:1800);
+}
+function planoDivida(){
+  cartao('<span class="tag">PARA SAIR DO ATRASO</span><div class="plano sem">'+passos([
+    'Veja as dívidas em seu nome no <b>Registrato</b>, do Banco Central. É grátis, com conta gov.br prata ou ouro.',
+    'Anote cada dívida: quanto falta, os juros e a parcela.',
+    'Procure o credor e peça uma proposta de renegociação.',
+    'Se pagar tudo compromete o básico, a <b>Lei do Superendividamento</b> (14.181/2021) permite pedir conciliação com os credores, com plano de até 5 anos. Procure o Procon ou a Justiça. Algumas dívidas ficam de fora.'
+  ])+'</div>');
+}
+let feito={teste:false,reserva:false};
+function menu(){
+  const N=NIVEIS[R.nivel];
+  travar=true;
+  say(feito.teste||feito.reserva?"O que você quer fazer agora?":"Quer ir além? Tenho duas ferramentas para você.",()=>{
+    const ops=[];
+    if(!feito.teste)ops.push({label:"Testar meu conhecimento",f:teste});
+    if(!feito.reserva)ops.push({label:"Calcular minha reserva",f:reserva});
+    ops.push({label:N.b,gold:true,f:final});
+    choose(ops,o=>{travar=false;add("m me",o.label);o.f()});
+  });
+}
+function teste(){
+  feito.teste=true;track("RaioXFin_Teste");let certas=0;
+  const q=n=>say((n+1)+"/3 · "+TESTE[n].t,()=>{
+    const T=TESTE[n];
+    choose(T.o.map((l,i)=>({label:l,i:i})),o=>{
+      add("m me",o.label);const ok=o.i===T.c;if(ok)certas++;
+      say((ok?"✅ Certo. ":"❌ A resposta é "+T.o[T.c]+". ")+T.e,()=>{
+        if(n<2)q(n+1);
+        else{
+          cartao('<span class="tag">SEU CONHECIMENTO</span><p class="sum">Você acertou <b>'+certas+' de 3</b>.</p><div class="br-dado"><b>No Brasil:</b> só 14,3% acertaram um cálculo de juros simples e 54,4% uma questão prática sobre inflação. As perguntas da pesquisa eram diferentes, então é só uma referência.<small>Fonte: Banco Central, pesquisa de letramento financeiro, 2023</small></div>');
+          setTimeout(menu,1800);
+        }
+      },"m bot",500);
+    });
+  },"m bot",450);
+  q(0);
+}
+function reserva(){
+  feito.reserva=true;track("RaioXFin_Reserva");
+  const pede=(txt,min,cb)=>say(txt,()=>ask({ph:"Ex.: R$ 2.500",im:"numeric",mask:v=>maskReais(v)||(/0/.test(v)?"R$ 0":""),valid:v=>v!==""&&reaisNum(v)>=min,msg:"Digite um valor aproximado",onOk:v=>{add("m me",v||"R$ 0");cb(reaisNum(v))}}),"m bot",450);
+  const fmt=n=>maskReais(n)||"R$ 0";
+  say("Esses números ficam só no seu aparelho, não são enviados.",()=>{
+    pede("Quanto você gasta por mês, mais ou menos?\n\n💡 Ex.: aluguel, mercado, contas, transporte, lazer e parcelas.",100,gasto=>{
+      pede("E qual é a sua renda por mês?\n\n💡 Ex.: salário, trabalhos extras e aluguel que você recebe.",100,renda=>{
+        pede("Quanto dela já vai para parcelas e dívidas? Se nada, digite 0.\n\n💡 Ex.: carro, empréstimo, financiamento e compras parceladas.",0,parc=>{
+          const sai=Math.max(gasto,parc),dif=renda-sai,meta=sai*6,cem=Math.round(parc/renda*100);
+          const lin=(n,v,c)=>'<div class="cta'+(c?' '+c:'')+'"><span>'+n+'</span><b>'+v+'</b></div>';
+          let h='<span class="tag">SEU MÊS EM NÚMEROS</span><div class="conta">'
+            +lin("Entra por mês",fmt(renda))+lin("Sai por mês",fmt(sai))
+            +(dif<0?lin("Falta todo mês",fmt(-dif),"ruim"):lin("Sobra todo mês",fmt(dif),dif>0?"bom":""))+'</div>';
+          if(parc>0)h+='<p class="sum">De cada <b>R$ 100</b> que entram, <b>R$ '+cem+'</b> já vão para parcelas e dívidas.</p>';
+          h+='<div class="plano"><span class="tag">O QUE FAZER</span><p class="sum">'
+            +(dif<0?'Primeiro, faça a conta fechar: cortar gastos, renegociar parcelas ou aumentar a renda. Só depois comece a guardar.'
+              :dif===0?'Hoje não sobra nada. Comece liberando um valor pequeno para guardar todo mês.'
+              :'Separe uma parte do que sobra assim que o dinheiro entrar.')+'</p></div>'
+            +'<div class="br-dado"><b>Reserva para imprevistos: '+fmt(meta)+'</b><br>É o que você precisaria ter guardado para pagar 6 meses de contas sem nenhuma renda.'
+            +(dif>0?' Guardando toda a sobra, você chega lá em '+(Math.ceil(meta/dif)===1?'1 mês':Math.ceil(meta/dif)+' meses')+'.':'')
+            +'<small>6 meses é uma referência comum, não uma regra. Cálculo sem juros.</small></div>';
+          cartao(h);
+          setTimeout(menu,1800);
+        });
+      });
+    });
+  },"react",600);
+}
+function final(){
+  const N=NIVEIS[R.nivel];
+  const msg="Oi! Meu nome é *"+nome+"*.\nFiz o Raio-X Financeiro da Outlier Capital: score *"+R.score+"/100* (nível "+N.n+").\n\n"+(R.fraca.v<100?"O ponto que quero melhorar é *"+R.fraca.n.toLowerCase()+"*. Quero entender o próximo passo.":"Quero avaliar a minha estratégia.");
+  say("Fechado, "+nome+"! É só enviar a mensagem que já deixei pronta.",()=>{
+    clear();
+    const a=document.createElement("a");a.className="btn gold";a.href=waLink(msg);a.target="_blank";a.rel="noopener";a.textContent="chamar no whatsapp";
+    a.onclick=()=>track("Contact",{origem:"TESTE-raiox-financeiro"});
+    panel.appendChild(a);bottomDepois();
+  });
+}
+inicio();
+</script>
+</body>
+</html>
